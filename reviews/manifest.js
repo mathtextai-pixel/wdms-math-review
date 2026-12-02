@@ -22,6 +22,16 @@ window.WDMS = {
       jeopardy: true
     },
     {
+      id: 'g6-topic4-mid',
+      grade: 6,
+      label: 'Topic 4 Mid-Topic',
+      title: 'Topic 4 Mid-Topic Quiz Review',
+      subtitle: 'Write and Solve Equations',
+      skills: ['Inverse operations', 'Addition and subtraction equations', 'Multiplication and division equations', 'Fractions and decimals', 'Perimeter and area', 'Checking solutions'],
+      problems: 32,
+      jeopardy: true
+    },
+    {
       id: 'g7-topic1',
       grade: 7,
       label: 'Topic 1',
