@@ -109,6 +109,9 @@ function checkAnswerSpec(spec, where) {
     case 'factor':
       ok(MC.checkFactorization(spec.answer, spec.target).correct, where + ': factorization key');
       break;
+    case 'word':
+      ok(Array.isArray(spec.accept) && spec.accept.length > 0 && spec.accept.every((w) => MC.checkWords(w, spec.accept).correct), where + ': word answers');
+      break;
     case 'mc':
       ok(Array.isArray(spec.options) && spec.options.length >= 2 && spec.options.every(text), where + ': options');
       ok(Number.isInteger(spec.correct) && spec.correct >= 0 && spec.correct < spec.options.length, where + ': correct index');
@@ -153,7 +156,10 @@ for (const entry of WDMS.catalog) {
   ok(review.problems.length === entry.problems, entry.id + ': manifest says ' + entry.problems + ' problems, file has ' + review.problems.length);
   const sectionIds = new Set(review.sections.map((s) => s.id));
   const seen = new Set();
-  for (const p of review.problems) {
+  const twins = review.twins || {};
+  for (const id of Object.keys(twins)) ok(review.problems.some((p) => p.id === id), entry.id + ': twin "' + id + '" matches a problem');
+  const all = review.problems.concat(Object.keys(twins).map((id) => Object.assign({}, twins[id], { id: id + '~t', section: (review.problems.find((p) => p.id === id) || {}).section })));
+  for (const p of all) {
     const where = entry.id + '/' + p.id;
     ok(!seen.has(p.id), where + ': unique id'); seen.add(p.id);
     ok(sectionIds.has(p.section), where + ': section exists');

@@ -371,6 +371,20 @@
     return result(true, '');
   }
 
+  // A word or short phrase (vocabulary). Case, extra spaces, punctuation and a leading "a"/"an"/"the" are ignored.
+  function normalizeWords(raw) {
+    return String(raw == null ? '' : raw).toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ').trim()
+      .replace(/^(a|an|the) /, '');
+  }
+  function checkWords(raw, accept) {
+    if (isBlank(raw)) return result(false, 'Type an answer first.', { empty: true });
+    var got = normalizeWords(raw);
+    for (var i = 0; i < accept.length; i++) if (normalizeWords(accept[i]) === got) return result(true, '');
+    return result(false, '');
+  }
+
   return {
     MathError: MathError,
     normalize: normalize,
@@ -384,6 +398,7 @@
     checkNumber: checkNumber,
     checkExpression: checkExpression,
     checkFactorization: checkFactorization,
+    checkWords: checkWords,
     isPrime: isPrime
   };
 });

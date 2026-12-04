@@ -56,13 +56,30 @@ GitHub Pages.
 The game in progress is saved in the browser on that one computer
 (`localStorage`), so a refresh does not lose the score. Nothing is sent anywhere.
 
+### Study features (optional, per review)
+
+Add `learning: true` to a review file to turn on research-based study features
+(practice testing, spaced retrieval, worked example + matching problem):
+
+- **Quiz me**: 10 mixed problems (every skill, at most 2 per skill), no hints,
+  results and steps at the end, with a "Practice this skill" button for each miss.
+- **Comebacks**: a problem that needed help comes back a few problems later.
+- **Try one like it**: after the steps (or several misses), a matching problem.
+  Add a `twins` object to the review: `twins: { 's1-a': { ...same fields as a problem... } }`.
+- **Welcome back**: problems that needed help are remembered in the browser on
+  that device only (`localStorage`), and offered the next time.
+- Results show first try vs. with help.
+
+Reviews without `learning: true` work exactly as before.
+
 ### Problem types
 
 | `type` | Student does | Answer fields |
 |---|---|---|
 | `number` | Types a number (decimal, fraction or mixed number) | `answer`, optional `prefix` (such as `$`) and `unit` |
-| `expr` | Types an algebraic expression; any equivalent form is accepted | `answer`, optional `rules: { maxTerms, noParens }` when a specific form is required |
+| `expr` | Types an algebraic expression; any equivalent form is accepted | `answer`, optional `rules: { maxTerms, noParens, gcf }` when a specific form is required |
 | `factor` | Types a prime factorization | `target`, `answer` |
+| `word` | Types a vocabulary word or phrase | `accept` (list of accepted answers; case and punctuation are ignored) |
 | `mc` | Picks one choice | `options`, `correct` (index) |
 | `multi` | Selects all that apply | `options`, `correct` (list of indexes) |
 | `matrix` | Picks one choice in each row | `columns`, `rows: [{ label, correct }]` |

@@ -1,8 +1,14 @@
 /*
  * review.js — runs one review: the overview, the problems, and the results.
  *
- * Nothing here is saved. All progress lives in memory and is gone when the
- * page is closed or reloaded.
+ * Nothing is ever sent anywhere. For most reviews nothing is saved either.
+ *
+ * Reviews marked `learning: true` also get research-based study features:
+ *   - "Quiz me": a short mixed quiz with no hints and results at the end
+ *   - missed problems come back a few problems later (spaced retrieval)
+ *   - "Try one like it": a matching problem with new numbers (from `twins`)
+ *   - problems that needed help are remembered on this device only
+ *     (localStorage), so the student can review them next time
  */
 (function () {
   'use strict';
@@ -16,6 +22,7 @@
   var problemById = {};
   var mastered = {};   // problems answered correctly at any point this visit
   var run = null;      // the set of problems being worked on right now
+  var QUIZ_SIZE = 10;
 
   var PRAISE = ['Correct!', 'Nice work!', 'You got it!', 'That\'s right!', 'Exactly right!', 'Well done!'];
   var coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
@@ -51,7 +58,15 @@
       review = WDMS.reviews[id];
       if (!review) { showNotice('This review didn\'t load', 'Please refresh the page to try again.'); return; }
       review.sections.forEach(function (section, i) { sectionById[section.id] = section; sectionNumber[section.id] = i + 1; });
-      review.problems.forEach(function (problem) { problemById[problem.id] = problem; });
+      review.problems.forEach(function (problem) {
+        problemById[problem.id] = problem;
+        var spec = review.twins && review.twins[problem.id];
+        if (spec) {
+          var twin = Object.assign({}, spec, { id: problem.id + '~t', section: problem.section, isTwin: true });
+          problemById[twin.id] = twin;
+          problem.twinId = twin.id;
+        }
+      });
       document.title = review.title + ' · Grade ' + review.grade + ' · WDMS Math Review';
       renderIntro();
     };
@@ -73,6 +88,51 @@
   }
 
   function plural(count, word) { return count + ' ' + word + (count === 1 ? '' : 's'); }
+
+  function learning() { return !!review.learning; }
+
+  /* ----- "review later" list: kept on this device only ----- */
+
+  function laterKey() { return 'wdms-review:' + review.id + ':review-later'; }
+
+  function loadLater() {
+    try {
+      var list = JSON.parse(localStorage.getItem(laterKey()));
+      return Array.isArray(list) ? list.filter(function (id) { return problemById[id] && !problemById[id].isTwin; }) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveLater(list) {
+    try {
+      if (list.length) localStorage.setItem(laterKey(), JSON.stringify(list));
+      else localStorage.removeItem(laterKey());
+    } catch (e) { /* private browsing: the review still works, it just can't remember */ }
+  }
+
+  // needsReview = true adds the problem to the list, false takes it off.
+  function remember(pid, needsReview) {
+    if (!learning() || problemById[pid].isTwin) return;
+    var list = loadLater();
+    var at = list.indexOf(pid);
+    if (needsReview && at < 0) list.push(pid);
+    if (!needsReview && at >= 0) list.splice(at, 1);
+    saveLater(list);
+  }
+
+  // One problem from every skill, then a second one from other skills (never more
+  // than two per skill) until the quiz has QUIZ_SIZE problems.
+  function buildQuiz() {
+    var bySection = review.sections.map(function (section) {
+      return UI.shuffle(review.problems.filter(function (p) { return p.section === section.id; }));
+    });
+    var picks = bySection.map(function (list) { return list[0].id; });
+    var order = UI.shuffle(bySection.map(function (_, i) { return i; }));
+    for (var i = 0; i < order.length && picks.length < QUIZ_SIZE; i++) {
+      var list = bySection[order[i]];
+      if (list.length > 1) picks.push(list[1].id);
+    }
+    return picks;
+  }
 
   /* ======================================================================
      Overview screen
@@ -116,10 +176,20 @@
             type: 'button', class: 'btn btn-primary btn-lg', id: 'start-full',
             onclick: function () { startRun(review.problems.map(function (p) { return p.id; }), 'Full review'); }
           }, 'Start the full review', icon('arrowRight')),
+          learning() ? el('button', {
+            type: 'button', class: 'btn btn-outline btn-lg', id: 'start-quiz',
+            onclick: function () { startRun(buildQuiz(), 'Practice quiz', 'quiz'); }
+          }, icon('target'), 'Quiz me') : null,
           hasJeopardy() ? el('a', { class: 'btn btn-dark btn-lg', href: 'jeopardy.html?id=' + encodeURIComponent(review.id) }, 'Play Jeopardy') : null
         ),
-        el('p', { class: 'intro-note', text: 'Check each answer as you go. Use a hint if you get stuck, or show the steps to see how it\'s solved. Nothing is saved, so you can practice as many times as you like.' })
+        learning()
+          ? el('div', { class: 'mode-guide' },
+              el('div', null, el('b', { text: 'Full review' }), el('span', { text: 'Learn it. Check each answer as you go, with hints and steps when you\'re stuck. Problems you miss come back later.' })),
+              el('div', null, el('b', { text: 'Quiz me' }), el('span', { text: 'Test yourself. ' + QUIZ_SIZE + ' mixed problems, no hints, results at the end. Best done a day or two later.' }))
+            )
+          : el('p', { class: 'intro-note', text: 'Check each answer as you go. Use a hint if you get stuck, or show the steps to see how it\'s solved. Nothing is saved, so you can practice as many times as you like.' })
       ),
+      laterBanner(),
       el('div', { class: 'section-heading' },
         el('h2', { text: 'Or practice one skill' }),
         el('span', { text: 'In the same order as the ' + assessment() })
@@ -128,21 +198,73 @@
     ));
   }
 
+  // "Welcome back" card listing problems saved on this device last time.
+  function laterBanner() {
+    if (!learning()) return null;
+    var list = loadLater();
+    if (!list.length) return null;
+    return el('section', { class: 'welcome-back' },
+      el('div', null,
+        el('b', { text: 'Welcome back! ' + plural(list.length, 'problem') + ' to review from last time' }),
+        el('span', { text: 'These needed help last time. Try them from memory now. (Saved only on this device.)' })
+      ),
+      el('div', { class: 'welcome-actions' },
+        el('button', { type: 'button', class: 'btn btn-primary', id: 'review-later', onclick: function () { startRun(list, 'From last time'); } }, 'Review them', icon('arrowRight')),
+        el('button', { type: 'button', class: 'btn btn-ghost', onclick: function () { saveLater([]); renderIntro(); } }, 'Clear list')
+      )
+    );
+  }
+
   /* ======================================================================
      Running a set of problems
+     A run is a list of slots. Each slot shows one problem:
+       main      a problem the student chose to practice
+       twin      "Try one like it": same skill, new numbers
+       comeback  a problem that needed help, coming back for another try
      ====================================================================== */
 
-  function startRun(ids, label) {
+  function startRun(ids, label, mode) {
     run = {
       label: label,
-      order: UI.shuffle(ids),
+      mode: mode || 'learn',   // 'learn' or 'quiz'
+      order: [],               // slot keys, in the order shown
+      items: {},               // key -> { pid, kind }
       index: 0,
-      status: {},  // id -> { state: 'new' | 'tried' | 'correct' | 'revealed', attempts, firstTry }
-      views: {}    // id -> built problem view (kept so going back shows your work)
+      status: {},              // key -> { state: 'new' | 'tried' | 'correct' | 'revealed' | 'wrong', attempts, firstTry }
+      views: {},               // key -> built problem view (kept so going back shows your work)
+      comebacks: {},           // pid -> how many times it has been brought back
+      twinUsed: {},            // key -> true once "Try one like it" was used
+      seq: 0
     };
-    run.order.forEach(function (id) { run.status[id] = { state: 'new', attempts: 0, firstTry: false }; });
+    UI.shuffle(ids).forEach(function (pid) { addSlot(pid, 'main'); });
     renderRunShell();
     showProblem(0);
+  }
+
+  function addSlot(pid, kind, at) {
+    run.seq += 1;
+    var key = pid + '#' + run.seq;
+    run.items[key] = { pid: pid, kind: kind };
+    run.status[key] = { state: 'new', attempts: 0, firstTry: false };
+    if (at == null || at > run.order.length) at = run.order.length;
+    run.order.splice(at, 0, key);
+    return key;
+  }
+
+  function problemAt(key) { return problemById[run.items[key].pid]; }
+
+  // Bring a problem that needed help back later in the run (at most twice).
+  function scheduleComeback(key) {
+    if (!learning() || run.mode !== 'learn') return false;
+    var item = run.items[key];
+    if (item.kind === 'twin') return false;
+    var count = run.comebacks[item.pid] || 0;
+    if (count >= 2 || (item.kind === 'main' && count >= 1)) return false;
+    run.comebacks[item.pid] = count + 1;
+    var at = item.kind === 'main' ? run.index + 4 : run.order.length;
+    addSlot(item.pid, 'comeback', at);
+    rebuildDots();
+    return true;
   }
 
   var shell = null;
@@ -156,11 +278,7 @@
       back: el('button', { type: 'button', class: 'btn btn-ghost', onclick: function () { showProblem(run.index - 1); } }, icon('arrowLeft'), 'Back'),
       skip: el('button', { type: 'button', class: 'btn btn-ghost', onclick: function () { advance(); } })
     };
-    shell.dotButtons = run.order.map(function (id, i) {
-      var button = el('button', { type: 'button', class: 'dot-btn', onclick: function () { showProblem(i); } }, String(i + 1));
-      shell.dots.appendChild(el('li', null, button));
-      return button;
-    });
+    rebuildDots();
 
     setView(el('div', null,
       el('div', { class: 'run-top' },
@@ -175,20 +293,33 @@
     ));
   }
 
+  function rebuildDots() {
+    shell.dots.innerHTML = '';
+    shell.dotButtons = run.order.map(function (key, i) {
+      var button = el('button', { type: 'button', class: 'dot-btn', onclick: function () { showProblem(i); } }, String(i + 1));
+      shell.dots.appendChild(el('li', null, button));
+      return button;
+    });
+    if (shell.fill && shell.fill.parentNode) shell.fill.parentNode.setAttribute('aria-valuemax', String(run.order.length));
+  }
+
+  function isSettled(state) { return state === 'correct' || state === 'revealed' || state === 'wrong'; }
+
   function finishedCount() {
-    return run.order.filter(function (id) { var s = run.status[id].state; return s === 'correct' || s === 'revealed'; }).length;
+    return run.order.filter(function (key) { return isSettled(run.status[key].state); }).length;
   }
 
   function updateShell() {
     var total = run.order.length;
     var done = finishedCount();
-    shell.count.innerHTML = 'Problem <b>' + (run.index + 1) + '</b> of ' + total;
+    shell.count.innerHTML = (run.mode === 'quiz' ? 'Question' : 'Problem') + ' <b>' + (run.index + 1) + '</b> of ' + total;
     shell.fill.style.width = (done / total * 100) + '%';
     shell.fill.parentNode.setAttribute('aria-valuenow', String(done));
     shell.dotButtons.forEach(function (button, i) {
       var state = run.status[run.order[i]].state;
-      button.className = 'dot-btn' + (state !== 'new' ? ' is-' + state : '') + (i === run.index ? ' is-current' : '');
-      var words = { new: 'not started', tried: 'tried', correct: 'correct', revealed: 'steps shown' }[state];
+      var shown = run.mode === 'quiz' && state !== 'new' ? 'answered' : state;
+      button.className = 'dot-btn' + (shown !== 'new' ? ' is-' + shown : '') + (i === run.index ? ' is-current' : '');
+      var words = { new: 'not started', tried: 'tried', correct: 'correct', revealed: 'steps shown', answered: 'answered' }[shown];
       button.setAttribute('aria-label', 'Problem ' + (i + 1) + ', ' + words);
       if (i === run.index) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current');
     });
@@ -198,7 +329,7 @@
     shell.back.disabled = run.index === 0;
     var isLast = run.index === total - 1;
     var state = run.status[run.order[run.index]].state;
-    var settled = state === 'correct' || state === 'revealed';
+    var settled = isSettled(state);
     shell.skip.innerHTML = '';
     shell.skip.appendChild(document.createTextNode(isLast ? 'Finish' : (settled ? 'Next' : 'Skip for now')));
     shell.skip.appendChild(icon('arrowRight'));
@@ -207,13 +338,14 @@
   function showProblem(index) {
     if (index < 0 || index >= run.order.length) return;
     run.index = index;
-    var id = run.order[index];
-    if (!run.views[id]) run.views[id] = buildProblemView(problemById[id]);
+    var key = run.order[index];
+    if (!run.views[key]) run.views[key] = buildProblemView(problemAt(key), key);
     shell.slot.innerHTML = '';
-    shell.slot.appendChild(run.views[id].node);
+    shell.slot.appendChild(run.views[key].node);
+    run.views[key].refresh();
     updateShell();
     window.scrollTo(0, 0);
-    if (!coarsePointer) run.views[id].focus();
+    if (!coarsePointer) run.views[key].focus();
   }
 
   function advance() {
@@ -225,8 +357,10 @@
      One problem
      ====================================================================== */
 
-  function buildProblemView(problem) {
-    var status = run.status[problem.id];
+  function buildProblemView(problem, key) {
+    var status = run.status[key];
+    var item = run.items[key];
+    var quiz = run.mode === 'quiz';
     var section = sectionById[problem.section];
     var widget = buildWidget(problem);
     var hintsShown = 0;
@@ -235,10 +369,11 @@
     var hintBox = el('div');
     var stepsBox = el('div');
 
-    var checkButton = el('button', { type: 'button', class: 'btn btn-primary', onclick: check }, 'Check answer');
+    var checkButton = el('button', { type: 'button', class: 'btn btn-primary', onclick: check }, quiz ? 'Submit answer' : 'Check answer');
     var nextButton = el('button', { type: 'button', class: 'btn btn-dark', hidden: true, onclick: advance });
-    var hintButton = el('button', { type: 'button', class: 'btn btn-outline', onclick: showHint }, icon('bulb'), 'Hint');
-    var stepsButton = el('button', { type: 'button', class: 'btn btn-ghost', onclick: showSteps }, icon('eye'), 'Show steps');
+    var twinButton = el('button', { type: 'button', class: 'btn btn-primary', hidden: true, onclick: tryTwin }, icon('refresh'), 'Try one like it');
+    var hintButton = el('button', { type: 'button', class: 'btn btn-outline', hidden: quiz, onclick: showHint }, icon('bulb'), 'Hint');
+    var stepsButton = el('button', { type: 'button', class: 'btn btn-ghost', hidden: quiz, onclick: showSteps }, icon('eye'), 'Show steps');
 
     var body = el('div', { class: 'problem-body' }, el('div', { class: 'prompt', html: UI.rich(problem.prompt) }));
     if (problem.table) body.appendChild(buildTable(problem.table));
@@ -246,16 +381,21 @@
       body.appendChild(el('figure', { class: 'figure' }, el('img', { src: problem.image.src, alt: problem.image.alt || '', loading: 'lazy' })));
     }
 
-    var node = el('article', { class: 'problem-card' },
+    var slotNote = null;
+    if (item.kind === 'twin') slotNote = el('div', { class: 'slot-note' }, icon('refresh'), 'One like it: same skill, new numbers. Try it without the steps.');
+    if (item.kind === 'comeback') slotNote = el('div', { class: 'slot-note' }, icon('target'), 'Back again! Try this one from memory, without hints.');
+
+    var node = el('article', { class: 'problem-card' + (quiz ? ' is-quiz' : ''), 'data-problem': problem.id },
       el('header', { class: 'problem-head' },
         el('span', { class: 'pill' }, 'Skill ' + sectionNumber[section.id]),
         el('span', { class: 'problem-skill', text: section.title }),
         el('span', { class: 'problem-lesson', text: 'Lesson ' + section.lesson })
       ),
+      slotNote,
       body,
       el('div', { class: 'answer' }, widget.node),
       feedback, hintBox, stepsBox,
-      el('div', { class: 'actions' }, checkButton, nextButton, hintButton, el('span', { class: 'spacer' }), stepsButton)
+      el('div', { class: 'actions' }, checkButton, twinButton, nextButton, hintButton, el('span', { class: 'spacer' }), stepsButton)
     );
 
     node.addEventListener('keydown', function (event) {
@@ -277,15 +417,36 @@
       ));
     }
 
+    // Labels depend on where this slot sits, which can change when slots are added.
+    function refresh() {
+      if (checkButton.hidden) {
+        nextButton.innerHTML = '';
+        var isLast = run.order.indexOf(key) === run.order.length - 1;
+        nextButton.appendChild(document.createTextNode(isLast ? 'See my results' : (quiz ? 'Next question' : 'Next problem')));
+        nextButton.appendChild(icon('arrowRight'));
+      }
+      twinButton.hidden = !offerTwin();
+      nextButton.className = 'btn ' + (twinButton.hidden ? 'btn-dark' : 'btn-outline');
+    }
+
+    function offerTwin() {
+      return learning() && !quiz && !!problem.twinId && item.kind !== 'twin' && !run.twinUsed[key] &&
+        (status.state === 'revealed' || (status.state === 'correct' && !status.firstTry && status.attempts >= 2));
+    }
+
+    function tryTwin() {
+      run.twinUsed[key] = true;
+      addSlot(problem.twinId, 'twin', run.order.indexOf(key) + 1);
+      rebuildDots();
+      showProblem(run.order.indexOf(key) + 1);
+    }
+
     function settle() {
       widget.lock();
       checkButton.hidden = true;
       nextButton.hidden = false;
-      nextButton.innerHTML = '';
-      var isLast = run.index === run.order.length - 1;
-      nextButton.appendChild(document.createTextNode(isLast ? 'See my results' : 'Next problem'));
-      nextButton.appendChild(icon('arrowRight'));
       hintButton.hidden = true;
+      refresh();
       updateShell();
     }
 
@@ -295,15 +456,29 @@
       if (outcome.empty) { setFeedback('info', outcome.message || 'Choose or type an answer first.'); return; }
       if (outcome.unreadable) { setFeedback('info', 'I couldn\'t read that answer', outcome.message); return; }
 
+      if (quiz) {
+        status.state = outcome.correct ? 'correct' : 'wrong';
+        status.firstTry = !!outcome.correct;
+        if (outcome.correct) mastered[problem.id] = true;
+        remember(problem.id, !outcome.correct);
+        setFeedback('info', 'Answer saved', 'You\'ll see how you did at the end of the quiz.');
+        settle();
+        if (!coarsePointer) nextButton.focus();
+        return;
+      }
+
       if (outcome.correct) {
         status.firstTry = status.attempts === 0 && hintsShown === 0;
         status.state = 'correct';
         mastered[problem.id] = true;
         var praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
         var note = status.firstTry ? 'First try, no hints.' : (status.attempts > 0 ? 'You stuck with it and figured it out.' : '');
+        if (item.kind === 'comeback' && status.firstTry) note = 'You remembered how to do it. That\'s how it sticks!';
+        remember(problem.id, !status.firstTry);
+        if (!status.firstTry && scheduleComeback(key)) note += (note ? ' ' : '') + 'This one will come back in a few problems for another try.';
         setFeedback('right', praise, note);
         settle();
-        if (!coarsePointer) nextButton.focus();
+        if (!coarsePointer) (twinButton.hidden ? nextButton : twinButton).focus();
         celebrate(status.firstTry ? 22 : 12);
         return;
       }
@@ -353,12 +528,18 @@
       if (status.state !== 'correct') {
         status.state = 'revealed';
         widget.reveal();
-        setFeedback('info', 'Here are the steps', 'Read through them, then try this one again later from the results page.');
+        remember(problem.id, true);
+        var later = scheduleComeback(key);
+        var tip = learning()
+          ? (problem.twinId && item.kind !== 'twin' ? 'Read through them, then tap Try one like it to practice the same skill with new numbers.' : 'Read through them carefully.') +
+            (later ? ' This problem will also come back later so you can try it from memory.' : '')
+          : 'Read through them, then try this one again later from the results page.';
+        setFeedback('info', 'Here are the steps', tip);
         settle();
       }
     }
 
-    return { node: node, focus: function () { widget.focus(); } };
+    return { node: node, focus: function () { widget.focus(); }, refresh: refresh };
   }
 
   function buildTable(table) {
@@ -385,7 +566,8 @@
     switch (spec.type) {
       case 'number':
       case 'expr':
-      case 'factor': return textWidget(spec, compact);
+      case 'factor':
+      case 'word': return textWidget(spec, compact);
       case 'mc': return choiceWidget(spec, false);
       case 'multi': return choiceWidget(spec, true);
       case 'matrix': return matrixWidget(spec);
@@ -400,7 +582,7 @@
     var numeric = spec.type !== 'expr';
     var input = el('input', {
       type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
-      placeholder: spec.type === 'expr' ? 'Type an expression' : (spec.type === 'factor' ? 'Example: 2 x 3 x 5' : 'Type your answer'),
+      placeholder: spec.type === 'expr' ? 'Type an expression' : (spec.type === 'factor' ? 'Example: 2 x 3 x 5' : (spec.type === 'word' ? 'Type a word or phrase' : 'Type your answer')),
       'aria-label': 'Your answer'
     });
     var field = el('div', { class: 'field' },
@@ -435,7 +617,7 @@
       var raw = input.value;
       previewNode.innerHTML = '';
       // Only show the preview when it adds something (exponents, fractions, variables...).
-      if (!raw.trim() || /^[\s$]*[\d.,]+[\s]*$/.test(raw)) return;
+      if (spec.type === 'word' || !raw.trim() || /^[\s$]*[\d.,]+[\s]*$/.test(raw)) return;
       var tex = MathCheck.preview(raw, { numeric: numeric });
       if (!tex) return;
       previewNode.appendChild(el('span', { text: 'Reads as' }));
@@ -447,6 +629,7 @@
       var outcome;
       if (spec.type === 'expr') outcome = MathCheck.checkExpression(input.value, spec.answer, spec.rules);
       else if (spec.type === 'factor') outcome = MathCheck.checkFactorization(input.value, spec.target);
+      else if (spec.type === 'word') outcome = MathCheck.checkWords(input.value, spec.accept);
       else outcome = MathCheck.checkNumber(input.value, spec.answer);
       field.classList.remove('is-right', 'is-wrong', 'is-almost');
       if (outcome.correct) field.classList.add('is-right');
@@ -702,6 +885,8 @@
      ====================================================================== */
 
   function renderDone() {
+    if (run.mode === 'quiz') return renderQuizDone();
+    if (learning()) return renderLearnDone();
     var total = run.order.length;
     var correctIds = run.order.filter(function (id) { return run.status[id].state === 'correct'; });
     var missedIds = run.order.filter(function (id) { return run.status[id].state !== 'correct'; });
@@ -746,7 +931,7 @@
     if (missedIds.length && untouched.length < total) {
       actions.appendChild(el('button', {
         type: 'button', class: 'btn ' + (actions.children.length ? 'btn-outline' : 'btn-primary') + ' btn-lg',
-        onclick: function () { startRun(missedIds, 'Missed problems'); }
+        onclick: function () { startRun(missedIds.map(function (key) { return run.items[key].pid; }), 'Missed problems'); }
       }, icon('target'), 'Practice the ' + (missedIds.length === 1 ? 'one' : missedIds.length) + ' I missed'));
     }
     actions.appendChild(el('button', {
@@ -756,7 +941,7 @@
     actions.appendChild(el('button', { type: 'button', class: 'btn btn-ghost btn-lg', onclick: renderIntro }, 'Back to overview'));
 
     var rows = review.sections.map(function (section) {
-      var ids = run.order.filter(function (id) { return problemById[id].section === section.id; });
+      var ids = run.order.filter(function (id) { return problemAt(id).section === section.id; });
       if (!ids.length) return null;
       var right = ids.filter(function (id) { return run.status[id].state === 'correct'; }).length;
       var bar = el('i', { class: right / ids.length < 0.6 ? 'is-low' : null });
@@ -788,6 +973,179 @@
       });
     });
     if (percent >= 0.8 && untouched.length < total) celebrate(60);
+  }
+
+  function scoreRing(score, total, label) {
+    var radius = 52;
+    var circumference = 2 * Math.PI * radius;
+    var ring = el('div', { class: 'ring', role: 'img', 'aria-label': score + ' of ' + total + ' ' + label });
+    ring.innerHTML =
+      '<svg viewBox="0 0 120 120"><circle class="ring-track" cx="60" cy="60" r="' + radius + '"/>' +
+      '<circle class="ring-fill" cx="60" cy="60" r="' + radius + '" stroke-dasharray="' + circumference + '" stroke-dashoffset="' + circumference + '"/></svg>' +
+      '<div class="ring-label"><b>' + score + '</b><span>of ' + total + ' ' + label + '</span></div>';
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        ring.querySelector('.ring-fill').style.strokeDashoffset = String(circumference * (1 - (total ? score / total : 0)));
+      });
+    });
+    return ring;
+  }
+
+  function btn(cls, label, onclick, glyph) {
+    return el('button', { type: 'button', class: 'btn ' + cls + ' btn-lg', onclick: onclick }, glyph ? icon(glyph) : null, label);
+  }
+
+  /* ----- results after the full review or a skill (learning reviews) ----- */
+
+  function renderLearnDone() {
+    var mains = run.order.filter(function (key) { return run.items[key].kind === 'main'; });
+    var st = function (key) { return run.status[key]; };
+    var first = mains.filter(function (key) { return st(key).firstTry; });
+    var helped = mains.filter(function (key) { return st(key).state === 'correct' && !st(key).firstTry; });
+    var shown = mains.filter(function (key) { return st(key).state === 'revealed'; });
+    var untouched = mains.filter(function (key) { return st(key).state === 'new' || st(key).state === 'tried'; });
+    var comebacks = run.order.filter(function (key) { return run.items[key].kind === 'comeback' && st(key).state !== 'new'; });
+    var recalled = comebacks.filter(function (key) { return st(key).firstTry; });
+    var total = mains.length;
+    var answered = total - untouched.length;
+
+    var heading, lead;
+    if (!answered) { heading = 'Ready when you are'; lead = 'You haven\'t answered any problems yet. Jump back in whenever you like.'; }
+    else if (first.length === total) { heading = 'A perfect review!'; lead = 'Every problem right on the first try. Try Quiz me to prove it to yourself.'; }
+    else if (first.length / total >= 0.8) { heading = 'Great work!'; lead = 'You\'re in good shape. Practice the few that needed help, then try Quiz me.'; }
+    else if (first.length / total >= 0.5) { heading = 'Good progress'; lead = 'You\'ve got a solid start. Go back through the ones that needed help to lock them in.'; }
+    else { heading = 'Keep practicing'; lead = 'Every problem you work through makes the next one easier. Practice the ones that needed help, then come back tomorrow.'; }
+
+    var needHelp = mains.filter(function (key) { return !st(key).firstTry && st(key).state !== 'new'; }).map(function (key) { return run.items[key].pid; });
+    var skipped = mains.filter(function (key) { return st(key).state === 'new'; });
+    var actions = el('div', { class: 'done-actions' });
+    if (skipped.length && skipped.length < total) {
+      actions.appendChild(btn('btn-primary', 'Finish the ' + plural(skipped.length, 'problem') + ' I skipped', function () { renderRunShell(); showProblem(run.order.indexOf(skipped[0])); }));
+    }
+    if (needHelp.length) {
+      actions.appendChild(btn(actions.children.length ? 'btn-outline' : 'btn-primary', 'Practice the ' + (needHelp.length === 1 ? 'one' : needHelp.length) + ' that needed help', function () { startRun(needHelp, 'Needed help'); }, 'target'));
+    }
+    actions.appendChild(btn(actions.children.length ? 'btn-outline' : 'btn-primary', 'Quiz me', function () { startRun(buildQuiz(), 'Practice quiz', 'quiz'); }, 'target'));
+    actions.appendChild(btn('btn-ghost', 'Back to overview', renderIntro));
+
+    var chips = el('div', { class: 'result-chips' },
+      el('span', { class: 'chip-first' }, el('b', { text: String(first.length) }), ' first try'),
+      el('span', { class: 'chip-help' }, el('b', { text: String(helped.length) }), ' with help'),
+      el('span', { class: 'chip-shown' }, el('b', { text: String(shown.length) }), ' steps shown'),
+      comebacks.length ? el('span', { class: 'chip-memory' }, el('b', { text: recalled.length + ' of ' + comebacks.length }), ' from memory later') : null
+    );
+
+    var rows = review.sections.map(function (section) {
+      var keys = mains.filter(function (key) { return problemAt(key).section === section.id; });
+      if (!keys.length) return null;
+      var f = keys.filter(function (key) { return st(key).firstTry; }).length;
+      var h = keys.filter(function (key) { return st(key).state === 'correct' && !st(key).firstTry; }).length;
+      var a = el('i', { class: f / keys.length < 0.6 ? 'is-low' : null }); a.style.width = (f / keys.length * 100) + '%';
+      var b = el('i', { class: 'is-help' }); b.style.width = (h / keys.length * 100) + '%';
+      return el('div', { class: 'break-row' },
+        el('div', { class: 'break-name', text: section.title }),
+        el('div', { class: 'break-bar' }, a, b),
+        el('div', { class: 'break-score', text: f + ' / ' + keys.length })
+      );
+    });
+
+    setView(el('div', null,
+      el('section', { class: 'done-card' },
+        scoreRing(first.length, total, 'first try'),
+        el('h1', { text: heading }),
+        el('p', { class: 'lead', text: lead }),
+        chips,
+        actions
+      ),
+      el('div', { class: 'section-heading' },
+        el('h2', { text: 'How you did by skill' }),
+        el('span', { class: 'legend' }, el('i', { class: 'lg-first' }), 'first try ', el('i', { class: 'lg-help' }), 'with help')
+      ),
+      el('div', { class: 'breakdown' }, rows),
+      needHelp.length ? el('p', { class: 'saved-note', text: 'The problems that needed help are saved on this device. Next time you open this review, you can try them again from memory.' }) : null
+    ));
+    if (answered && first.length / total >= 0.8) celebrate(60);
+  }
+
+  /* ----- results after "Quiz me": feedback comes here, at the end ----- */
+
+  function renderQuizDone() {
+    var keys = run.order;
+    var st = function (key) { return run.status[key]; };
+    var right = keys.filter(function (key) { return st(key).state === 'correct'; });
+    var total = keys.length;
+    var percent = total ? right.length / total : 0;
+    var heading = percent === 1 ? 'Perfect quiz!' : percent >= 0.8 ? 'Great quiz!' : percent >= 0.5 ? 'Good effort' : 'Now you know what to study';
+    var lead = percent === 1 ? 'You know this material. Take another quiz tomorrow to make it stick.'
+      : 'This quiz shows exactly where to spend your study time. Practice the skills marked below, then take a new quiz another day.';
+
+    var weak = [];
+    var rows = review.sections.map(function (section) {
+      var mine = keys.filter(function (key) { return problemAt(key).section === section.id; });
+      if (!mine.length) return null;
+      var ok = mine.filter(function (key) { return st(key).state === 'correct'; }).length;
+      if (ok < mine.length) weak.push(section.id);
+      return el('div', { class: 'quiz-row' + (ok < mine.length ? ' is-weak' : '') },
+        el('div', { class: 'break-name', text: section.title }),
+        el('div', { class: 'quiz-marks' }, mine.map(function (key) {
+          var s = st(key).state;
+          return el('span', { class: 'qm ' + (s === 'correct' ? 'is-right' : s === 'wrong' ? 'is-wrong' : 'is-skip'), title: s === 'correct' ? 'right' : s === 'wrong' ? 'wrong' : 'skipped' },
+            s === 'correct' ? icon('check') : s === 'wrong' ? icon('x') : '–');
+        })),
+        ok < mine.length
+          ? el('button', { type: 'button', class: 'btn btn-outline btn-sm', onclick: function () {
+              startRun(review.problems.filter(function (p) { return p.section === section.id; }).map(function (p) { return p.id; }), section.title);
+            } }, 'Practice this skill')
+          : el('span', { class: 'quiz-ok', text: 'Got it' })
+      );
+    });
+
+    var list = keys.map(function (key, i) {
+      var problem = problemAt(key);
+      var s = st(key).state;
+      var stepsBox = el('div');
+      var toggle = el('button', { type: 'button', class: 'btn btn-ghost btn-sm' }, icon('eye'), 'Show steps');
+      toggle.addEventListener('click', function () {
+        if (stepsBox.firstChild) { stepsBox.innerHTML = ''; toggle.lastChild.textContent = 'Show steps'; return; }
+        stepsBox.appendChild(el('ol', { class: 'steps' }, problem.steps.map(function (step) {
+          return el('li', { class: /^\*\*Answer/.test(step) ? 'is-answer' : null, html: UI.inline(step) });
+        })));
+        toggle.lastChild.textContent = 'Hide steps';
+      });
+      return el('div', { class: 'quiz-item' },
+        el('div', { class: 'quiz-item-head' },
+          el('span', { class: 'qm ' + (s === 'correct' ? 'is-right' : s === 'wrong' ? 'is-wrong' : 'is-skip') }, s === 'correct' ? icon('check') : s === 'wrong' ? icon('x') : '–'),
+          el('b', { text: 'Question ' + (i + 1) }),
+          el('span', { class: 'quiz-item-skill', text: sectionById[problem.section].title }),
+          toggle
+        ),
+        el('div', { class: 'quiz-item-prompt', html: UI.rich(problem.prompt) }),
+        stepsBox
+      );
+    });
+
+    var actions = el('div', { class: 'done-actions' });
+    if (weak.length) {
+      actions.appendChild(btn('btn-primary', 'Practice the skills I missed', function () {
+        startRun(review.problems.filter(function (p) { return weak.indexOf(p.section) >= 0; }).map(function (p) { return p.id; }), 'Skills to practice');
+      }, 'target'));
+    }
+    actions.appendChild(btn(weak.length ? 'btn-outline' : 'btn-primary', 'Take a new quiz', function () { startRun(buildQuiz(), 'Practice quiz', 'quiz'); }, 'refresh'));
+    actions.appendChild(btn('btn-ghost', 'Back to overview', renderIntro));
+
+    setView(el('div', null,
+      el('section', { class: 'done-card' },
+        scoreRing(right.length, total, 'correct'),
+        el('h1', { text: heading }),
+        el('p', { class: 'lead', text: lead }),
+        actions
+      ),
+      el('div', { class: 'section-heading' }, el('h2', { text: 'Your quiz by skill' })),
+      el('div', { class: 'breakdown' }, rows),
+      el('div', { class: 'section-heading' }, el('h2', { text: 'Check your answers' }), el('span', { text: 'Open the steps for any question' })),
+      el('div', { class: 'quiz-list' }, list)
+    ));
+    if (percent >= 0.8) celebrate(60);
   }
 
   /* ======================================================================
