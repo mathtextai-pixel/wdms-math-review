@@ -83,10 +83,6 @@
   // What the review prepares for: 'test' (the default) or 'quiz'.
   function assessment() { return review.assessment || 'test'; }
 
-  function hasJeopardy() {
-    return WDMS.catalog.some(function (entry) { return entry.id === review.id && entry.jeopardy; });
-  }
-
   function plural(count, word) { return count + ' ' + word + (count === 1 ? '' : 's'); }
 
   function learning() { return !!review.learning; }
@@ -179,8 +175,7 @@
           learning() ? el('button', {
             type: 'button', class: 'btn btn-outline btn-lg', id: 'start-quiz',
             onclick: function () { startRun(buildQuiz(), 'Practice quiz', 'quiz'); }
-          }, icon('target'), 'Quiz me') : null,
-          hasJeopardy() ? el('a', { class: 'btn btn-dark btn-lg', href: 'jeopardy.html?id=' + encodeURIComponent(review.id) }, 'Play Jeopardy') : null
+          }, icon('target'), 'Quiz me') : null
         ),
         learning()
           ? el('div', { class: 'mode-guide' },
