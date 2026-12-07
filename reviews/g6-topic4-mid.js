@@ -13,6 +13,7 @@
     id: 'g6-topic4-mid',
     grade: 6,
     assessment: 'quiz',
+    learning: true,
     title: 'Topic 4 Mid-Topic Quiz Review',
     subtitle: 'Write and Solve Equations',
 
@@ -598,6 +599,310 @@ Type a mixed number like 1 1/2, or a decimal.`,
           m`**Answer:** $d = 26$`
         ]
       }
-    ]
+    ],
+
+    /*
+     * "Try one like it" — a matching problem for each problem above: same skill and format, new numbers.
+     */
+    twins: {
+      's1-a': {
+        type: 'matrix',
+        prompt: m`To solve each equation, which operation do you use to undo what was done to the variable?`,
+        columns: ['Addition', 'Subtraction', 'Multiplication', 'Division'],
+        rows: [
+          { label: m`$n + 9 = 20$`, correct: 1 },
+          { label: m`$n - 4 = 7$`, correct: 0 },
+          { label: m`$6n = 30$`, correct: 3 },
+          { label: m`$n \div 5 = 2$`, correct: 2 }
+        ],
+        hints: [m`Look at what is being done to $n$. Use the operation that undoes it.`, m`Addition and subtraction undo each other. Multiplication and division undo each other.`],
+        steps: [m`$n + 9$: undo adding by **subtracting** 9.`, m`$n - 4$: undo subtracting by **adding** 4.`, m`$6n$: undo multiplying by **dividing** by 6.`, m`$n \div 5$: undo dividing by **multiplying** by 5.`]
+      },
+      's1-b': {
+        type: 'mc',
+        prompt: m`How can you use an inverse operation to solve $n - 12 = 30$?`,
+        options: [m`Add 12 to both sides, so $n = 42$.`, m`Subtract 12 from both sides, so $n = 18$.`, m`Add 12 to the left side only, so $n = 30$.`, m`Multiply both sides by 12, so $n = 360$.`],
+        correct: 0,
+        hints: [m`12 is **subtracted** from $n$. What undoes subtracting 12?`, m`Do the same thing to both sides.`],
+        steps: [m`Addition undoes subtraction, so add 12.`, m`$n - 12 + 12 = 30 + 12$`, m`$n = 42$. Check: $42 - 12 = 30$ ✓`]
+      },
+      's1-c': {
+        type: 'mc',
+        prompt: m`Which property of equality would you use to solve $7m = 56$?`,
+        options: ['Addition Property of Equality', 'Subtraction Property of Equality', 'Multiplication Property of Equality', 'Division Property of Equality'],
+        correct: 3,
+        hints: [m`$m$ is **multiplied** by 7. What undoes multiplication?`, m`Divide both sides by 7.`],
+        steps: [m`Division undoes multiplication.`, m`$7m \div 7 = 56 \div 7$, so $m = 8$.`, m`Dividing both sides by the same number uses the **Division Property of Equality**.`]
+      },
+      's1-d': {
+        type: 'mc',
+        prompt: m`Ella says she solved $y + 2.4 = 9.1$ by subtracting 2.4 from the right side only. Which statement is true?`,
+        options: [
+          m`Ella is correct, so $y = 6.7$.`,
+          m`Ella is incorrect. She must subtract 2.4 from **both** sides, so $y = 6.7$.`,
+          m`Ella is incorrect. She must add 2.4 to both sides, so $y = 11.5$.`,
+          m`Ella is incorrect. She must divide both sides by 2.4.`
+        ],
+        correct: 1,
+        hints: [m`Subtracting 2.4 is the right inverse operation. Is doing it to one side enough?`, m`Keep the equation balanced.`],
+        steps: [m`Subtraction undoes adding 2.4, so the operation is right.`, m`It must be done to both sides: $y + 2.4 - 2.4 = 9.1 - 2.4$`, m`$y = 6.7$. Changing only one side would leave $y + 2.4 = 6.7$, which is no longer balanced.`]
+      },
+      's2-a': {
+        type: 'parts',
+        prompt: m`A fraction, $k$, multiplied by 3 equals $\frac{3}{10}$.`,
+        parts: [
+          { label: 'A', prompt: 'Which equation represents the situation?', type: 'mc', options: [m`$3k = \frac{3}{10}$`, m`$k + 3 = \frac{3}{10}$`, m`$k \div 3 = \frac{3}{10}$`, m`$\frac{3}{10}k = 3$`], correct: 0 },
+          { label: 'B', prompt: m`Solve for $k$. Type a fraction like 3/4.`, type: 'number', answer: '1/10' }
+        ],
+        hints: [m`“Multiplied by 3” means $3k$.`, m`Divide both sides by 3: $\frac{3}{10} \div 3$.`],
+        steps: [m`Equation: $3k = \frac{3}{10}$`, m`Divide both sides by 3: $k = \frac{3}{10} \times \frac{1}{3} = \frac{3}{30}$`, m`$k = \frac{1}{10}$`]
+      },
+      's2-b': {
+        type: 'number',
+        prompt: m`Solve for $p$.
+
+$$12 = \frac{3}{4}p$$`,
+        answer: '16',
+        hints: [m`Multiply both sides by the reciprocal of $\frac{3}{4}$, which is $\frac{4}{3}$.`, m`$12 \times \frac{4}{3}$`],
+        steps: [m`$12 \times \frac{4}{3} = \frac{48}{3}$`, m`$p = 16$`, m`Check: $\frac{3}{4} \times 16 = 12$ ✓`]
+      },
+      's2-c': {
+        type: 'number',
+        prompt: m`Solve for $g$.
+
+$$\frac{g}{3} = \frac{2}{9}$$
+
+Type a fraction like 3/4.`,
+        answer: '2/3',
+        hints: [m`$\frac{g}{3}$ means $g$ divided by 3. Undo it by multiplying by 3.`, m`$\frac{2}{9} \times 3$`],
+        steps: [m`Multiply both sides by 3: $g = \frac{2}{9} \times 3 = \frac{6}{9}$`, m`$g = \frac{2}{3}$`]
+      },
+      's2-d': {
+        type: 'parts',
+        prompt: m`A rectangle has a length of $\frac{2}{5}$ foot and an area of 3 square feet.`,
+        parts: [
+          { label: 'A', prompt: m`Which equation can you use to find the width, $w$?`, type: 'mc', options: [m`$\frac{2}{5} + w = 3$`, m`$\frac{2}{5}w = 3$`, m`$3w = \frac{2}{5}$`, m`$w \div \frac{2}{5} = 3$`], correct: 1 },
+          { label: 'B', prompt: m`What is the width? Type a fraction or mixed number.`, type: 'number', answer: '15/2', unit: 'ft' }
+        ],
+        hints: [m`Area = length × width.`, m`Multiply both sides by $\frac{5}{2}$.`],
+        steps: [m`Equation: $\frac{2}{5}w = 3$`, m`$w = 3 \times \frac{5}{2} = \frac{15}{2}$`, m`$w = 7\frac{1}{2}$ feet`]
+      },
+      's3-a': {
+        type: 'number',
+        prompt: m`Solve for $k$.
+
+$$72 \div k = 8$$`,
+        answer: '9',
+        hints: [m`72 divided by what number gives 8?`, m`Write it as $8k = 72$.`],
+        steps: [m`$8k = 72$`, m`$k = 72 \div 8 = 9$`, m`Check: $72 \div 9 = 8$ ✓`]
+      },
+      's3-b': {
+        type: 'parts',
+        prompt: m`Six friends split a restaurant bill equally. Each friend pays \$7. Let $b$ be the total bill.`,
+        parts: [
+          { label: 'A', prompt: 'Which equation represents the situation?', type: 'mc', options: [m`$b - 6 = 7$`, m`$6 \div b = 7$`, m`$b \div 6 = 7$`, m`$b + 6 = 7$`], correct: 2 },
+          { label: 'B', prompt: m`What was the total bill?`, type: 'number', answer: '42', prefix: '$' }
+        ],
+        hints: [m`The bill is split equally into 6 shares of \$7.`, m`Multiply both sides by 6.`],
+        steps: [m`Equation: $b \div 6 = 7$`, m`$b = 7 \times 6 = 42$`, m`The bill was \$42.`]
+      },
+      's3-c': {
+        type: 'number',
+        prompt: m`Solve for $m$.
+
+$$m \div 214 = 6$$`,
+        answer: '1284',
+        hints: [m`Multiply both sides by 214.`, m`$6 \times 214$`],
+        steps: [m`$m = 6 \times 214 = 1{,}284$`, m`Check: $1{,}284 \div 214 = 6$ ✓`]
+      },
+      's3-d': {
+        type: 'mc',
+        prompt: m`Which value of $n$ is the solution of $5 = 45 \div n$?`,
+        options: [m`$n = 5$`, m`$n = 7$`, m`$n = 9$`, m`$n = 10$`],
+        correct: 2,
+        hints: [m`Substitute each value into $45 \div n$.`, m`Or think: $5 \times n = 45$.`],
+        steps: [m`$45 \div 5 = 9$ ✗ $\;$ $45 \div 7 \approx 6.4$ ✗`, m`$45 \div 9 = 5$ ✓`, m`**Answer:** $n = 9$`]
+      },
+      's4-a': {
+        type: 'parts',
+        prompt: m`Mia gave away 15 stickers and has 28 left. Let $s$ be the number of stickers she started with.`,
+        parts: [
+          { label: 'A', prompt: 'Which equation represents the situation?', type: 'mc', options: [m`$s + 15 = 28$`, m`$15 - s = 28$`, m`$s - 15 = 28$`, m`$28 - s = 15$`], correct: 2 },
+          { label: 'B', prompt: m`How many stickers did she start with?`, type: 'number', answer: '43', unit: 'stickers' }
+        ],
+        hints: [m`Start with $s$ and take away 15. The result is 28.`, m`Add 15 to both sides.`],
+        steps: [m`Equation: $s - 15 = 28$`, m`$s = 28 + 15 = 43$`, m`She started with 43 stickers.`]
+      },
+      's4-b': {
+        type: 'parts',
+        prompt: m`The price of a jacket dropped \$12. It now costs \$47. Let $p$ be the original price.`,
+        parts: [
+          { label: 'A', prompt: 'Which equation represents the situation?', type: 'mc', options: [m`$p + 12 = 47$`, m`$p - 12 = 47$`, m`$12 - p = 47$`, m`$47 - p = 12p$`], correct: 1 },
+          { label: 'B', prompt: m`What was the original price?`, type: 'number', answer: '59', prefix: '$' }
+        ],
+        hints: [m`The price **dropped**, so 12 is subtracted from the original price.`, m`Add 12 to both sides.`],
+        steps: [m`Equation: $p - 12 = 47$`, m`$p = 47 + 12 = 59$`, m`The original price was \$59.`]
+      },
+      's4-c': {
+        type: 'number',
+        prompt: m`Solve for $q$.
+
+$$45 = q - 27$$`,
+        answer: '72',
+        hints: [m`27 is subtracted from $q$. Add 27 to both sides.`, m`$45 + 27$`],
+        steps: [m`$45 + 27 = q$`, m`$q = 72$`, m`Check: $72 - 27 = 45$ ✓`]
+      },
+      's4-d': {
+        type: 'number',
+        prompt: m`Solve for $w$.
+
+$$w - 248 = 365$$`,
+        answer: '613',
+        hints: [m`Add 248 to both sides.`, m`$365 + 248$`],
+        steps: [m`$w = 365 + 248 = 613$`, m`Check: $613 - 248 = 365$ ✓`]
+      },
+      's5-a': {
+        type: 'parts',
+        prompt: m`48 students are split into 6 teams with the same number of students. Let $t$ be the number of students on each team.`,
+        parts: [
+          { label: 'A', prompt: 'Which equation represents the situation?', type: 'mc', options: [m`$t + 6 = 48$`, m`$48t = 6$`, m`$6t = 48$`, m`$t - 6 = 48$`], correct: 2 },
+          { label: 'B', prompt: m`How many students are on each team?`, type: 'number', answer: '8', unit: 'students' }
+        ],
+        hints: [m`6 teams of $t$ students make 48 in all.`, m`Divide both sides by 6.`],
+        steps: [m`Equation: $6t = 48$`, m`$t = 48 \div 6 = 8$`, m`8 students on each team.`]
+      },
+      's5-b': {
+        type: 'parts',
+        prompt: m`Five movie tickets cost \$62.50 in all. Each ticket costs the same amount, $t$.`,
+        parts: [
+          { label: 'A', prompt: 'Which equation represents the situation?', type: 'mc', options: [m`$t + 5 = 62.50$`, m`$5t = 62.50$`, m`$t \div 5 = 62.50$`, m`$62.50t = 5$`], correct: 1 },
+          { label: 'B', prompt: m`How much does each ticket cost?`, type: 'number', answer: '12.50', prefix: '$' }
+        ],
+        hints: [m`5 tickets at $t$ dollars each cost $5t$.`, m`Divide both sides by 5.`],
+        steps: [m`Equation: $5t = 62.50$`, m`$t = 62.50 \div 5 = 12.50$`, m`Each ticket costs \$12.50.`]
+      },
+      's5-c': {
+        type: 'parts',
+        prompt: m`A club ordered 24 T-shirts that each cost the same amount. The total cost was \$372. Let $c$ be the cost of each T-shirt.`,
+        parts: [
+          { label: 'A', prompt: 'Which equation represents the situation?', type: 'mc', options: [m`$c \div 24 = 372$`, m`$c + 24 = 372$`, m`$24c = 372$`, m`$372c = 24$`], correct: 2 },
+          { label: 'B', prompt: m`How much did each T-shirt cost?`, type: 'number', answer: '15.50', prefix: '$' }
+        ],
+        hints: [m`24 shirts at $c$ dollars each cost $24c$.`, m`Divide both sides by 24.`],
+        steps: [m`Equation: $24c = 372$`, m`$c = 372 \div 24 = 15.5$`, m`Each T-shirt cost \$15.50.`]
+      },
+      's5-d': {
+        type: 'number',
+        prompt: m`Solve for $y$.
+
+$$2.5y = 18.75$$`,
+        answer: '7.5',
+        hints: [m`Divide both sides by 2.5.`, m`$18.75 \div 2.5$ is the same as $187.5 \div 25$.`],
+        steps: [m`$y = 18.75 \div 2.5 = 7.5$`, m`Check: $2.5 \times 7.5 = 18.75$ ✓`]
+      },
+      's6-a': {
+        type: 'parts',
+        prompt: m`A regular octagon has 8 equal sides and a perimeter of 104 centimeters. Let $s$ be the length of each side.`,
+        parts: [
+          { label: 'A', prompt: 'Which equation represents the situation?', type: 'mc', options: [m`$s + 8 = 104$`, m`$8s = 104$`, m`$104s = 8$`, m`$s \div 8 = 104$`], correct: 1 },
+          { label: 'B', prompt: m`What is the length of each side?`, type: 'number', answer: '13', unit: 'cm' }
+        ],
+        hints: [m`The perimeter is 8 equal sides: $8s$.`, m`Divide both sides by 8.`],
+        steps: [m`Equation: $8s = 104$`, m`$s = 104 \div 8 = 13$`, m`Each side is 13 cm.`]
+      },
+      's6-b': {
+        type: 'number',
+        prompt: m`The area of a triangle is 35 square inches and its base is 10 inches. Use the equation $\frac{1}{2}(10h) = 35$ to find the height, $h$.`,
+        answer: '7', unit: 'in.',
+        hints: [m`Simplify first: $\frac{1}{2} \times 10h = 5h$.`, m`Solve $5h = 35$.`],
+        steps: [m`$\frac{1}{2}(10h) = 5h$, so $5h = 35$.`, m`Divide both sides by 5: $h = 7$`, m`The height is 7 inches.`]
+      },
+      's6-c': {
+        type: 'parts',
+        prompt: m`A rectangular rug has an area of 38.4 square feet. Its length is 8 feet. The area formula is $A = \ell w$.`,
+        parts: [
+          { label: 'A', prompt: m`Which equation can you use to find the width, $w$?`, type: 'mc', options: [m`$38.4 = 8 + w$`, m`$38.4w = 8$`, m`$38.4 = 8w$`, m`$8 = 38.4 + w$`], correct: 2 },
+          { label: 'B', prompt: m`What is the width?`, type: 'number', answer: '4.8', unit: 'ft' }
+        ],
+        hints: [m`Substitute $A = 38.4$ and $\ell = 8$ into $A = \ell w$.`, m`Divide both sides by 8.`],
+        steps: [m`Equation: $38.4 = 8w$`, m`$w = 38.4 \div 8 = 4.8$`, m`The width is 4.8 feet.`]
+      },
+      's6-d': {
+        type: 'number',
+        prompt: m`An isosceles triangle has a perimeter of 40 inches. Its base is 10 inches, and its other two sides are equal. Use $2s + 10 = 40$ to find the length, $s$, of each equal side.`,
+        answer: '15', unit: 'in.',
+        hints: [m`Subtract 10 from both sides first.`, m`$2s = 30$. Now divide both sides by 2.`],
+        steps: [m`$2s = 40 - 10 = 30$`, m`$s = 30 \div 2 = 15$`, m`Check: $15 + 15 + 10 = 40$ ✓`]
+      },
+      's7-a': {
+        type: 'number',
+        prompt: m`Solve for $k$.
+
+$$35 = k + 19$$`,
+        answer: '16',
+        hints: [m`Subtract 19 from both sides.`, m`$35 - 19$`],
+        steps: [m`$35 - 19 = k$`, m`$k = 16$`, m`Check: $16 + 19 = 35$ ✓`]
+      },
+      's7-b': {
+        type: 'number',
+        prompt: m`Mia spent \$9 on lunch and a juice. The juice cost \$2.35. Solve $9 = \ell + 2.35$ to find $\ell$, the cost of lunch.`,
+        answer: '6.65', prefix: '$',
+        hints: [m`Subtract 2.35 from both sides.`, m`$9.00 - 2.35$`],
+        steps: [m`$\ell = 9 - 2.35 = 6.65$`, m`Lunch cost \$6.65.`]
+      },
+      's7-c': {
+        type: 'number',
+        prompt: m`Solve for $z$.
+
+$$2\frac{1}{3} + z = 3\frac{3}{4}$$
+
+Type a fraction or mixed number like 1 1/2.`,
+        answer: '17/12',
+        hints: [m`Subtract $2\frac{1}{3}$ from both sides.`, m`Use a common denominator of 12: $3\frac{9}{12} - 2\frac{4}{12}$.`],
+        steps: [m`$z = 3\frac{3}{4} - 2\frac{1}{3}$`, m`$= 3\frac{9}{12} - 2\frac{4}{12} = 1\frac{5}{12}$`, m`**Answer:** $z = 1\frac{5}{12}$`]
+      },
+      's7-d': {
+        type: 'number',
+        prompt: m`Jada wants to run 6 miles today. So far she has run $3\frac{5}{8}$ miles. Solve $3\frac{5}{8} + m = 6$ to find how many more miles she needs to run.
+
+Type a mixed number like 1 1/2, or a decimal.`,
+        answer: '19/8', unit: 'miles',
+        hints: [m`Subtract $3\frac{5}{8}$ from both sides.`, m`Rename 6 as $5\frac{8}{8}$.`],
+        steps: [m`$m = 6 - 3\frac{5}{8}$`, m`$= 5\frac{8}{8} - 3\frac{5}{8} = 2\frac{3}{8}$`, m`**Answer:** $2\frac{3}{8}$ miles`]
+      },
+      's8-a': {
+        type: 'mc',
+        prompt: m`Which equation has $h = 7$ as the solution?`,
+        options: [m`$h + 3 = 11$`, m`$h - 2 = 4$`, m`$50 - h = 43$`, m`$6h = 48$`],
+        correct: 2,
+        hints: [m`Substitute 7 for $h$ in each equation.`, m`$50 - 7 = \,?$`],
+        steps: [m`$7 + 3 = 10$ ✗ $\;$ $7 - 2 = 5$ ✗`, m`$50 - 7 = 43$ ✓`, m`$6 \times 7 = 42$ ✗`]
+      },
+      's8-b': {
+        type: 'multi',
+        prompt: m`Select **all** the equations that have 8 as a solution.`,
+        options: [m`$j + 7 = 15$`, m`$m \times 4 = 36$`, m`$40 \div q = 5$`, m`$p - 3 = 5$`, m`$2 + b = 12$`],
+        correct: [0, 2, 3],
+        hints: [m`Substitute 8 for the variable in each equation.`, m`An equation is true when both sides are equal.`],
+        steps: [m`$8 + 7 = 15$ ✓`, m`$8 \times 4 = 32$ ✗`, m`$40 \div 8 = 5$ ✓`, m`$8 - 3 = 5$ ✓`, m`$2 + 8 = 10$ ✗`]
+      },
+      's8-c': {
+        type: 'multi',
+        prompt: m`Select **all** the equations that are true when $x = 4$.`,
+        options: [m`$3x = 12$`, m`$20 - x = 15$`, m`$x \div 2 = 2$`, m`$9 + x = 13$`, m`$4x = 8$`],
+        correct: [0, 2, 3],
+        hints: [m`Substitute 4 for $x$ in each equation.`, m`$3x$ means $3 \times x$.`],
+        steps: [m`$3 \times 4 = 12$ ✓`, m`$20 - 4 = 16$ ✗`, m`$4 \div 2 = 2$ ✓`, m`$9 + 4 = 13$ ✓`, m`$4 \times 4 = 16$ ✗`]
+      },
+      's8-d': {
+        type: 'mc',
+        prompt: m`Which value of $w$ is a solution of $w + 14 = 51$?`,
+        options: [m`$w = 27$`, m`$w = 37$`, m`$w = 47$`, m`$w = 65$`],
+        correct: 1,
+        hints: [m`Substitute each value, or subtract 14 from both sides.`, m`$51 - 14 = \,?$`],
+        steps: [m`$27 + 14 = 41$ ✗`, m`$37 + 14 = 51$ ✓`, m`**Answer:** $w = 37$`]
+      }
+    }
+
   });
 })();
