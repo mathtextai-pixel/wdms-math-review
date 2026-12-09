@@ -61,7 +61,7 @@ The game in progress is saved in the browser on that one computer
 Add `learning: true` to a review file to turn on research-based study features
 (practice testing, spaced retrieval, worked example + matching problem):
 
-- **Quiz me**: 10 mixed problems (every skill, at most 2 per skill), no hints,
+- **Quiz me**: 10 mixed problems, or one per skill if a review has more than 10 skills (every skill, at most 2 per skill), no hints,
   results and steps at the end, with a "Practice this skill" button for each miss.
 - **Comebacks**: a problem that needed help comes back a few problems later.
 - **Try one like it**: after the steps (or several misses), a matching problem.

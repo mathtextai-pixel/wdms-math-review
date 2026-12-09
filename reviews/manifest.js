@@ -50,6 +50,16 @@ window.WDMS = {
       skills: ['Variable and constant terms', 'Writing expressions', 'Combining like terms', 'Expanding', 'Factoring with the GCF'],
       problems: 33,
       jeopardy: true
+    },
+    {
+      id: 'g7-topic4',
+      grade: 7,
+      label: 'Topic 4',
+      title: 'Topic 4 Test Review',
+      subtitle: 'Generate Equivalent Expressions',
+      skills: ['Writing and evaluating', 'Adding and subtracting expressions', 'Expanding and simplifying', 'Factoring with the GCF', 'Percent expressions', 'Equivalent expressions'],
+      problems: 36,
+      jeopardy: true
     }
   ],
 

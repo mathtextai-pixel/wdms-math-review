@@ -117,13 +117,16 @@
 
   // One problem from every skill, then a second one from other skills (never more
   // than two per skill) until the quiz has QUIZ_SIZE problems.
+  // At least QUIZ_SIZE problems, and never fewer than one per skill.
+  function quizSize() { return Math.max(QUIZ_SIZE, review.sections.length); }
+
   function buildQuiz() {
     var bySection = review.sections.map(function (section) {
       return UI.shuffle(review.problems.filter(function (p) { return p.section === section.id; }));
     });
     var picks = bySection.map(function (list) { return list[0].id; });
     var order = UI.shuffle(bySection.map(function (_, i) { return i; }));
-    for (var i = 0; i < order.length && picks.length < QUIZ_SIZE; i++) {
+    for (var i = 0; i < order.length && picks.length < quizSize(); i++) {
       var list = bySection[order[i]];
       if (list.length > 1) picks.push(list[1].id);
     }
@@ -180,7 +183,7 @@
         learning()
           ? el('div', { class: 'mode-guide' },
               el('div', null, el('b', { text: 'Full review' }), el('span', { text: 'Learn it. Check each answer as you go, with hints and steps when you\'re stuck. Problems you miss come back later.' })),
-              el('div', null, el('b', { text: 'Quiz me' }), el('span', { text: 'Test yourself. ' + QUIZ_SIZE + ' mixed problems, no hints, results at the end. Best done a day or two later.' }))
+              el('div', null, el('b', { text: 'Quiz me' }), el('span', { text: 'Test yourself. ' + quizSize() + ' mixed problems, no hints, results at the end. Best done a day or two later.' }))
             )
           : el('p', { class: 'intro-note', text: 'Check each answer as you go. Use a hint if you get stuck, or show the steps to see how it\'s solved. Nothing is saved, so you can practice as many times as you like.' })
       ),
