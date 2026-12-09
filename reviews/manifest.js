@@ -60,6 +60,16 @@ window.WDMS = {
       skills: ['Writing and evaluating', 'Adding and subtracting expressions', 'Expanding and simplifying', 'Factoring with the GCF', 'Percent expressions', 'Equivalent expressions'],
       problems: 36,
       jeopardy: true
+    },
+    {
+      id: 'g7-topic5-mid',
+      grade: 7,
+      label: 'Topic 5 Mid-Topic',
+      title: 'Topic 5 Mid-Topic Quiz Review',
+      subtitle: 'Write and Solve Two-Step Equations',
+      skills: ['Inverse operations', 'Writing two-step equations', 'Equivalent equations', 'Equations with decimals', 'Equations with parentheses'],
+      problems: 30,
+      jeopardy: true
     }
   ],
 

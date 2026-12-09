@@ -76,7 +76,7 @@ Reviews without `learning: true` work exactly as before.
 
 | `type` | Student does | Answer fields |
 |---|---|---|
-| `number` | Types a number (decimal, fraction or mixed number) | `answer`, optional `prefix` (such as `$`) and `unit` |
+| `number` | Types a number (decimal, fraction or mixed number); a solution typed as `x = 8` is read as 8 | `answer`, optional `prefix` (such as `$` or `x =`) and `unit` |
 | `expr` | Types an algebraic expression; any equivalent form is accepted | `answer`, optional `rules: { maxTerms, noParens, gcf }` when a specific form is required |
 | `factor` | Types a prime factorization | `target`, `answer` |
 | `word` | Types a vocabulary word or phrase | `accept` (list of accepted answers; case and punctuation are ignored) |

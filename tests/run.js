@@ -34,6 +34,8 @@ ok(!num('9450', '-9450') && MC.checkNumber('9450', '-9450').signOnly, 'wrong sig
 ok(!MC.checkNumber('-280', '281').signOnly, 'a different number is not a sign mistake');
 ok(!num('2.7', '11/4'), 'close but wrong');
 ok(MC.checkNumber('', '5').empty, 'empty number');
+ok(num('x = 8', '8') && num('n=-10', '-10') && num('t = 44.50', '44.5'), 'a solution written as x = 8');
+ok(!num('x = 9', '8') && MC.checkNumber('8 = x', '8').unreadable, 'only a leading x = is read');
 ok(MC.checkNumber('2 +', '5').unreadable, 'unfinished number');
 
 const expr = (input, answer, rules) => MC.checkExpression(input, answer, rules);

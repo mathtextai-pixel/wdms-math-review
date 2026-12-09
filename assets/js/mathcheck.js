@@ -262,6 +262,8 @@
   // A single number (decimal, fraction or mixed number). Units and $ are ignored.
   function checkNumber(raw, expected) {
     if (isBlank(raw)) return result(false, 'Type an answer first.', { empty: true });
+    // "x = 8" is a natural way to write a solution: read it as 8.
+    raw = String(raw).replace(/^\s*[a-zA-Z]\s*=\s*(?=\S)/, '');
     var tree;
     try { tree = parse(raw, { numeric: true }); }
     catch (e) { return result(false, e.message || 'I couldn\'t read that number.', { unreadable: true }); }
