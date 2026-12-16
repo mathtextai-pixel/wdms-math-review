@@ -32,6 +32,16 @@ window.WDMS = {
       jeopardy: true
     },
     {
+      id: 'g6-topic4',
+      grade: 6,
+      label: 'Topic 4',
+      title: 'Topic 4 Test Review',
+      subtitle: 'Equations, Inequalities, and Variables',
+      skills: ['Solving equations', 'Writing and graphing inequalities', 'Properties of equality', 'Independent and dependent variables', 'Tables and equations', 'Mixed-number equations'],
+      problems: 33,
+      jeopardy: true
+    },
+    {
       id: 'g7-topic1',
       grade: 7,
       label: 'Topic 1',
