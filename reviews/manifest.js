@@ -52,6 +52,16 @@ window.WDMS = {
       jeopardy: true
     },
     {
+      id: 'g6-topic5',
+      grade: 6,
+      label: 'Topic 5',
+      title: 'Topic 5 Test Review',
+      subtitle: 'Ratios, Rates, and Unit Conversions',
+      skills: ['Ratios and totals', 'Part-to-whole ratios', 'Ratio tables and graphs', 'Converting units', 'Rates and unit rates', 'Pi as a ratio', 'Better buys'],
+      problems: 33,
+      jeopardy: true
+    },
+    {
       id: 'g7-topic1',
       grade: 7,
       label: 'Topic 1',

@@ -84,6 +84,8 @@
   function assessment() { return review.assessment || 'test'; }
 
   function plural(count, word) { return count + ' ' + word + (count === 1 ? '' : 's'); }
+  /* 'Lesson 5-4', but 'Lessons 5-8 and 5-9' or 'Lessons 1-1 to 1-3' when a section spans more than one lesson. */
+  function lessonLabel(lesson) { return (/ and |,| to /.test(String(lesson)) ? 'Lessons ' : 'Lesson ') + lesson; }
 
   function learning() { return !!review.learning; }
 
@@ -144,7 +146,7 @@
     var skillCards = review.sections.map(function (section) {
       var problems = review.problems.filter(function (p) { return p.section === section.id; });
       var doneCount = problems.filter(function (p) { return mastered[p.id]; }).length;
-      var meta = 'Lesson ' + section.lesson + ' · ' + plural(problems.length, 'problem');
+      var meta = lessonLabel(section.lesson) + ' · ' + plural(problems.length, 'problem');
       if (doneCount) meta += ' · ' + doneCount + ' correct';
       return el('button', {
         type: 'button',
@@ -387,7 +389,7 @@
       el('header', { class: 'problem-head' },
         el('span', { class: 'pill' }, 'Skill ' + sectionNumber[section.id]),
         el('span', { class: 'problem-skill', text: section.title }),
-        el('span', { class: 'problem-lesson', text: 'Lesson ' + section.lesson })
+        el('span', { class: 'problem-lesson', text: lessonLabel(section.lesson) })
       ),
       slotNote,
       body,
