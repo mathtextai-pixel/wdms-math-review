@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 428" width="428" height="428" font-family="Inter, Arial, sans-serif">
+<rect width="428" height="428" fill="#fff"/>
+<line x1="34" y1="34" x2="34" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="64" y1="34" x2="64" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="94" y1="34" x2="94" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="124" y1="34" x2="124" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="154" y1="34" x2="154" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="184" y1="34" x2="184" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="214" y1="34" x2="214" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="244" y1="34" x2="244" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="274" y1="34" x2="274" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="304" y1="34" x2="304" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="334" y1="34" x2="334" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="364" y1="34" x2="364" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="394" y1="34" x2="394" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="394" x2="394" y2="394" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="364" x2="394" y2="364" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="334" x2="394" y2="334" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="304" x2="394" y2="304" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="274" x2="394" y2="274" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="244" x2="394" y2="244" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="214" x2="394" y2="214" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="184" x2="394" y2="184" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="154" x2="394" y2="154" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="124" x2="394" y2="124" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="94" x2="394" y2="94" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="64" x2="394" y2="64" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="34" y1="34" x2="394" y2="34" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="24" y1="214" x2="404" y2="214" stroke="#111" stroke-width="2"/>
+<line x1="214" y1="404" x2="214" y2="24" stroke="#111" stroke-width="2"/>
+<text x="408" y="219" font-size="15" font-style="italic" fill="#111">x</text><text x="220" y="20" font-size="15" font-style="italic" fill="#111">y</text>
+<text x="34" y="231" font-size="12" text-anchor="middle" fill="#333">−6</text>
+<text x="64" y="231" font-size="12" text-anchor="middle" fill="#333">−5</text>
+<text x="94" y="231" font-size="12" text-anchor="middle" fill="#333">−4</text>
+<text x="124" y="231" font-size="12" text-anchor="middle" fill="#333">−3</text>
+<text x="154" y="231" font-size="12" text-anchor="middle" fill="#333">−2</text>
+<text x="184" y="231" font-size="12" text-anchor="middle" fill="#333">−1</text>
+<text x="244" y="231" font-size="12" text-anchor="middle" fill="#333">1</text>
+<text x="274" y="231" font-size="12" text-anchor="middle" fill="#333">2</text>
+<text x="304" y="231" font-size="12" text-anchor="middle" fill="#333">3</text>
+<text x="334" y="231" font-size="12" text-anchor="middle" fill="#333">4</text>
+<text x="364" y="231" font-size="12" text-anchor="middle" fill="#333">5</text>
+<text x="394" y="231" font-size="12" text-anchor="middle" fill="#333">6</text>
+<text x="208" y="398" font-size="12" text-anchor="end" fill="#333">−6</text>
+<text x="208" y="368" font-size="12" text-anchor="end" fill="#333">−5</text>
+<text x="208" y="338" font-size="12" text-anchor="end" fill="#333">−4</text>
+<text x="208" y="308" font-size="12" text-anchor="end" fill="#333">−3</text>
+<text x="208" y="278" font-size="12" text-anchor="end" fill="#333">−2</text>
+<text x="208" y="248" font-size="12" text-anchor="end" fill="#333">−1</text>
+<text x="208" y="188" font-size="12" text-anchor="end" fill="#333">1</text>
+<text x="208" y="158" font-size="12" text-anchor="end" fill="#333">2</text>
+<text x="208" y="128" font-size="12" text-anchor="end" fill="#333">3</text>
+<text x="208" y="98" font-size="12" text-anchor="end" fill="#333">4</text>
+<text x="208" y="68" font-size="12" text-anchor="end" fill="#333">5</text>
+<text x="208" y="38" font-size="12" text-anchor="end" fill="#333">6</text>
+<text x="208" y="231" font-size="12" text-anchor="end" fill="#333">0</text>
+<circle cx="304.0" cy="94.0" r="6" fill="#14530c" stroke="#fff" stroke-width="2"/>
+<text x="312.0" y="86.0" font-size="15" font-weight="700" fill="#14530c" stroke="#fff" stroke-width="3" paint-order="stroke">Tree</text>
+<circle cx="154.0" cy="304.0" r="6" fill="#14530c" stroke="#fff" stroke-width="2"/>
+<text x="162.0" y="296.0" font-size="15" font-weight="700" fill="#14530c" stroke="#fff" stroke-width="3" paint-order="stroke">Well</text>
+</svg>

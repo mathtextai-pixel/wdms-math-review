@@ -217,8 +217,8 @@
       },
       {
         id: 's4-b', section: 's4', type: 'mc',
-        prompt: m`If $a < 0$, $b > 0$, and $|a| > |b|$, which statement about $a + b$ is true?`,
-        options: [m`$a + b > 0$`, m`$a + b < 0$`, m`$a + b = 0$`, m`$|a + b| > |a|$`],
+        prompt: m`If $a < 0$, $b > 0$, and $\lvert a\rvert  > \lvert b\rvert $, which statement about $a + b$ is true?`,
+        options: [m`$a + b > 0$`, m`$a + b < 0$`, m`$a + b = 0$`, m`$\lvert a + b\rvert  > \lvert a\rvert $`],
         correct: 1,
         hints: [
           m`$a$ is negative and $b$ is positive. Which one is farther from 0?`,
@@ -357,19 +357,19 @@
         prompt: m`Mischa dives from a platform 5 meters above the water. Her dive takes her 2.1 meters below the surface.
 
 Select **all** the expressions that represent the distance, in meters, that Mischa dives.`,
-        options: [m`$|5 - (-2.1)|$`, m`$|-2.1 - 5|$`, m`$|5 + (-2.1)|$`, m`$|-2.1 + 5|$`, m`$5 + 2.1$`],
+        options: [m`$\lvert 5 - (-2.1)\rvert $`, m`$\lvert -2.1 - 5\rvert $`, m`$\lvert 5 + (-2.1)\rvert $`, m`$\lvert -2.1 + 5\rvert $`, m`$5 + 2.1$`],
         correct: [0, 1, 4],
         hints: [
           m`The platform is at $5$ and the bottom of the dive is at $-2.1$.`,
-          m`Distance is the absolute value of the **difference**: $|5 - (-2.1)|$. The order of subtraction does not matter.`
+          m`Distance is the absolute value of the **difference**: $\lvert 5 - (-2.1)\rvert $. The order of subtraction does not matter.`
         ],
         steps: [
           m`The distance between 5 and $-2.1$ is $7.1$ meters.`,
-          m`$|5 - (-2.1)| = |7.1| = 7.1$ ✓`,
-          m`$|-2.1 - 5| = |-7.1| = 7.1$ ✓`,
-          m`$|5 + (-2.1)| = 2.9$ ✗ and $|-2.1 + 5| = 2.9$ ✗`,
+          m`$\lvert 5 - (-2.1)\rvert  = \lvert 7.1\rvert  = 7.1$ ✓`,
+          m`$\lvert -2.1 - 5\rvert  = \lvert -7.1\rvert  = 7.1$ ✓`,
+          m`$\lvert 5 + (-2.1)\rvert  = 2.9$ ✗ and $\lvert -2.1 + 5\rvert  = 2.9$ ✗`,
           m`$5 + 2.1 = 7.1$ ✓`,
-          m`**Answer:** $|5 - (-2.1)|$, $\;|-2.1 - 5|$, and $5 + 2.1$`
+          m`**Answer:** $\lvert 5 - (-2.1)\rvert $, $\;\lvert -2.1 - 5\rvert $, and $5 + 2.1$`
         ]
       },
       {
@@ -377,12 +377,12 @@ Select **all** the expressions that represent the distance, in meters, that Misc
         prompt: m`Two divers are swimming below sea level. One diver is at $-25.5$ feet. The other is at $-40.75$ feet. How much farther below sea level is the deeper diver?`,
         answer: '15.25', unit: 'feet',
         hints: [
-          m`Find the distance between the two locations: $|-40.75 - (-25.5)|$.`,
+          m`Find the distance between the two locations: $\lvert -40.75 - (-25.5)\rvert $.`,
           m`$-40.75 - (-25.5) = -40.75 + 25.5$`
         ],
         steps: [
-          m`$|-40.75 - (-25.5)| = |-40.75 + 25.5|$`,
-          m`$= |-15.25| = 15.25$`,
+          m`$\lvert -40.75 - (-25.5)\rvert  = \lvert -40.75 + 25.5\rvert $`,
+          m`$= \lvert -15.25\rvert  = 15.25$`,
           m`**Answer:** 15.25 feet`
         ]
       },
@@ -392,11 +392,11 @@ Select **all** the expressions that represent the distance, in meters, that Misc
         answer: '13', unit: 'feet',
         hints: [
           m`The top of the pole is at $8\frac{1}{2}$ and the fish is at $-4\frac{1}{2}$.`,
-          m`$\left|8\frac{1}{2} - \left(-4\frac{1}{2}\right)\right| = 8\frac{1}{2} + 4\frac{1}{2}$`
+          m`$\left\lvert 8\frac{1}{2} - \left(-4\frac{1}{2}\right)\right\rvert  = 8\frac{1}{2} + 4\frac{1}{2}$`
         ],
         steps: [
-          m`Distance $= \left|8\frac{1}{2} - \left(-4\frac{1}{2}\right)\right|$`,
-          m`$= \left|8\frac{1}{2} + 4\frac{1}{2}\right| = |13| = 13$`,
+          m`Distance $= \left\lvert 8\frac{1}{2} - \left(-4\frac{1}{2}\right)\right\rvert $`,
+          m`$= \left\lvert 8\frac{1}{2} + 4\frac{1}{2}\right\rvert  = \lvert 13\rvert  = 13$`,
           m`**Answer:** 13 feet`
         ]
       },
@@ -576,10 +576,10 @@ Type a fraction with a slash, like 3/4, or type a decimal.`,
         answer: '93.5', unit: 'feet',
         hints: [
           m`The helicopter is at $75.5$ and the dolphin is at $-18$.`,
-          m`$|75.5 - (-18)| = 75.5 + 18$`
+          m`$\lvert 75.5 - (-18)\rvert  = 75.5 + 18$`
         ],
         steps: [
-          m`$|75.5 - (-18)| = |75.5 + 18| = 93.5$`,
+          m`$\lvert 75.5 - (-18)\rvert  = \lvert 75.5 + 18\rvert  = 93.5$`,
           m`**Answer:** 93.5 feet`
         ]
       },
@@ -589,10 +589,10 @@ Type a fraction with a slash, like 3/4, or type a decimal.`,
         answer: '37.5', unit: 'feet',
         hints: [
           m`The balloon goes from $-18$ to $19\frac{1}{2}$.`,
-          m`$\left|19\frac{1}{2} - (-18)\right| = 19\frac{1}{2} + 18$`
+          m`$\left\lvert 19\frac{1}{2} - (-18)\right\rvert  = 19\frac{1}{2} + 18$`
         ],
         steps: [
-          m`$\left|19\frac{1}{2} - (-18)\right| = 19\frac{1}{2} + 18 = 37\frac{1}{2}$`,
+          m`$\left\lvert 19\frac{1}{2} - (-18)\right\rvert  = 19\frac{1}{2} + 18 = 37\frac{1}{2}$`,
           m`**Answer:** $37\frac{1}{2}$ feet (37.5 feet)`
         ]
       },

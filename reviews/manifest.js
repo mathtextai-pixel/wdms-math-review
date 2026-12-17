@@ -12,6 +12,56 @@
 window.WDMS = {
   catalog: [
     {
+      id: 'g6-topic1-mid',
+      grade: 6,
+      label: 'Topic 1 Mid-Topic',
+      title: 'Topic 1 Mid-Topic Quiz Review',
+      subtitle: 'Decimals and Multiplying Fractions',
+      skills: ['Dividing by a decimal', 'Formulas with decimals', 'Multi-step decimal problems', 'Multiplying decimals', 'Dividing whole numbers and decimals', 'Multiplying fractions'],
+      problems: 29,
+      jeopardy: true
+    },
+    {
+      id: 'g6-topic1',
+      grade: 6,
+      label: 'Topic 1',
+      title: 'Topic 1 Test Review',
+      subtitle: 'Decimals and Fractions',
+      skills: ['Decimal operations', 'Long division', 'Dividing decimals', 'Dividing fractions', 'How many groups', 'Dividing mixed numbers', 'Estimating quotients'],
+      problems: 33,
+      jeopardy: true
+    },
+    {
+      id: 'g6-topic2-mid',
+      grade: 6,
+      label: 'Topic 2 Mid-Topic',
+      title: 'Topic 2 Mid-Topic Quiz Review',
+      subtitle: 'Integers, Rational Numbers, and Absolute Value',
+      skills: ['Opposites', 'Integers in context', 'Rational numbers on a number line', 'Absolute value', 'Debts and balances'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g6-topic2',
+      grade: 6,
+      label: 'Topic 2',
+      title: 'Topic 2 Test Review',
+      subtitle: 'Integers, Rational Numbers, and the Coordinate Plane',
+      skills: ['Opposites and absolute value', 'Compare and order rational numbers', 'Distance on the coordinate plane', 'Polygons on the coordinate plane', 'Reflections'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g6-topic3-mid',
+      grade: 6,
+      label: 'Topic 3 Mid-Topic',
+      title: 'Topic 3 Mid-Topic Quiz Review',
+      subtitle: 'Exponents, GCF and LCM, and Numerical Expressions',
+      skills: ['Exponents', 'Greatest common factor', 'Least common multiple', 'Order of operations', 'Writing numerical expressions'],
+      problems: 31,
+      jeopardy: true
+    },
+    {
       id: 'g6-topic3',
       grade: 6,
       label: 'Topic 3',
@@ -59,6 +109,16 @@ window.WDMS = {
       subtitle: 'Ratios, Rates, and Unit Conversions',
       skills: ['Ratios and totals', 'Part-to-whole ratios', 'Ratio tables and graphs', 'Converting units', 'Rates and unit rates', 'Pi as a ratio', 'Better buys'],
       problems: 33,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic1-mid',
+      grade: 7,
+      label: 'Topic 1 Mid-Topic',
+      title: 'Topic 1 Mid-Topic Quiz Review',
+      subtitle: 'Integers, Opposites, and Rational Numbers',
+      skills: ['Opposites', 'Combining to zero', 'Adding negative numbers', 'Subtracting integers', 'Terminating and repeating decimals', 'Distance above and below zero'],
+      problems: 30,
       jeopardy: true
     },
     {

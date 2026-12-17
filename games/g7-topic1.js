@@ -37,11 +37,11 @@
               ]
             },
             {
-              q: m`What is $|-31|$?`, a: m`$31$`, key: '31',
+              q: m`What is $\lvert -31\rvert $?`, a: m`$31$`, key: '31',
               steps: [
                 m`Absolute value is the distance from 0.`,
                 m`$-31$ is 31 units from 0.`,
-                m`Distance is never negative, so $|-31| = 31$.`
+                m`Distance is never negative, so $\lvert -31\rvert  = 31$.`
               ]
             }
           ],
@@ -65,16 +65,16 @@
           ],
           [
             {
-              q: m`Evaluate $|-8| + |5|$.`, a: m`$13$`, key: '13',
+              q: m`Evaluate $\lvert -8\rvert  + \lvert 5\rvert $.`, a: m`$13$`, key: '13',
               steps: [
-                m`$|-8| = 8$ and $|5| = 5$`,
+                m`$\lvert -8\rvert  = 8$ and $\lvert 5\rvert  = 5$`,
                 m`Add: $8 + 5 = 13$`
               ]
             },
             {
-              q: m`Evaluate $|-12| - |-4|$.`, a: m`$8$`, key: '8',
+              q: m`Evaluate $\lvert -12\rvert  - \lvert -4\rvert $.`, a: m`$8$`, key: '8',
               steps: [
-                m`$|-12| = 12$ and $|-4| = 4$`,
+                m`$\lvert -12\rvert  = 12$ and $\lvert -4\rvert  = 4$`,
                 m`Subtract: $12 - 4 = 8$`
               ]
             }
@@ -99,18 +99,18 @@
           ],
           [
             {
-              q: m`$x$ and $y$ are additive inverses. $|x| = 27$ and $x < 0$. What is $y$?`, a: m`$27$`, key: '27',
+              q: m`$x$ and $y$ are additive inverses. $\lvert x\rvert  = 27$ and $x < 0$. What is $y$?`, a: m`$27$`, key: '27',
               steps: [
-                m`$|x| = 27$ and $x$ is negative, so $x = -27$.`,
+                m`$\lvert x\rvert  = 27$ and $x$ is negative, so $x = -27$.`,
                 m`Additive inverses add to 0: $-27 + y = 0$`,
                 m`So $y = 27$.`
               ]
             },
             {
-              q: m`Evaluate $-|-15| + |9 - 20|$.`, a: m`$-4$`, key: '-4',
+              q: m`Evaluate $-\lvert -15\rvert  + \lvert 9 - 20\rvert $.`, a: m`$-4$`, key: '-4',
               steps: [
-                m`$|-15| = 15$, so $-|-15| = -15$. The minus sign outside stays.`,
-                m`$9 - 20 = -11$, and $|-11| = 11$`,
+                m`$\lvert -15\rvert  = 15$, so $-\lvert -15\rvert  = -15$. The minus sign outside stays.`,
+                m`$9 - 20 = -11$, and $\lvert -11\rvert  = 11$`,
                 m`Add: $-15 + 11 = -4$`
               ]
             }
@@ -551,7 +551,7 @@
               q: m`A mountain peak is 1,250 meters above sea level. A point in an ocean trench is 430 meters below sea level. What is the distance between them?`, a: m`$1{,}680$ meters`, key: '1680',
               steps: [
                 m`The locations are $1{,}250$ and $-430$.`,
-                m`Distance: $|1{,}250 - (-430)| = 1{,}250 + 430$`,
+                m`Distance: $\lvert 1{,}250 - (-430)\rvert  = 1{,}250 + 430$`,
                 m`$= 1{,}680$ meters`
               ]
             },
