@@ -279,6 +279,32 @@
   }
 
   /*
+   * A ratio such as "4:13", "4 to 13" or "4/13". Any equivalent ratio counts
+   * (8:26 for 4:13); the same two numbers in the wrong order get a hint.
+   */
+  function readRatio(raw) {
+    var s = String(raw).replace(/∶/g, ':').trim();
+    var pieces = s.split(/\s*:\s*|\s+to\s+/i);
+    if (pieces.length === 1 && (s.match(/\//g) || []).length === 1 && !/\d\s+\d+\s*\//.test(s)) pieces = s.split('/');
+    if (pieces.length !== 2 || !pieces[0].trim() || !pieces[1].trim()) return null;
+    try {
+      return pieces.map(function (t) { return evaluate(parse(t, { numeric: true }), {}); });
+    } catch (e) { return null; }
+  }
+  function checkRatio(raw, expected) {
+    if (isBlank(raw)) return result(false, 'Type an answer first.', { empty: true });
+    var want = readRatio(expected);
+    var got = readRatio(raw);
+    if (!got) return result(false, 'Write a ratio with two numbers, like 3:4 or 3 to 4.', { unreadable: true });
+    if (got[1] === 0 || want[1] === 0) return result(false, '');
+    if (close(got[0] * want[1], got[1] * want[0])) return result(true, '');
+    if (close(got[0] * want[0], got[1] * want[1])) {
+      return result(false, 'Check the order. Which quantity should come first?', { reversed: true });
+    }
+    return result(false, '');
+  }
+
+  /*
    * A solved inequality such as "x >= 4" or "x < -1/2".
    * The variable may be on either side ("4 <= x" is read as "x >= 4").
    * ≥ ≤ => =< are all understood. The boundary may be any number form.
@@ -443,6 +469,7 @@
     checkNumber: checkNumber,
     checkExpression: checkExpression,
     checkInequality: checkInequality,
+    checkRatio: checkRatio,
     checkFactorization: checkFactorization,
     checkWords: checkWords,
     isPrime: isPrime

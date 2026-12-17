@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340" font-family="Inter, Arial, sans-serif">
+<rect width="440" height="340" fill="#fff"/>
+<line x1="70.0" y1="22" x2="70.0" y2="278" stroke="#dfe7dd" stroke-width="1"/>
+<text x="70.0" y="298" font-size="14" text-anchor="middle" fill="#222">0</text>
+<line x1="139.2" y1="22" x2="139.2" y2="278" stroke="#dfe7dd" stroke-width="1"/>
+<text x="139.2" y="298" font-size="14" text-anchor="middle" fill="#222">1</text>
+<line x1="208.4" y1="22" x2="208.4" y2="278" stroke="#dfe7dd" stroke-width="1"/>
+<text x="208.4" y="298" font-size="14" text-anchor="middle" fill="#222">2</text>
+<line x1="277.6" y1="22" x2="277.6" y2="278" stroke="#dfe7dd" stroke-width="1"/>
+<text x="277.6" y="298" font-size="14" text-anchor="middle" fill="#222">3</text>
+<line x1="346.8" y1="22" x2="346.8" y2="278" stroke="#dfe7dd" stroke-width="1"/>
+<text x="346.8" y="298" font-size="14" text-anchor="middle" fill="#222">4</text>
+<line x1="416.0" y1="22" x2="416.0" y2="278" stroke="#dfe7dd" stroke-width="1"/>
+<text x="416.0" y="298" font-size="14" text-anchor="middle" fill="#222">5</text>
+<line x1="70" y1="278.0" x2="416" y2="278.0" stroke="#dfe7dd" stroke-width="1"/>
+<line x1="70" y1="226.8" x2="416" y2="226.8" stroke="#dfe7dd" stroke-width="1"/>
+<text x="60" y="231.8" font-size="14" text-anchor="end" fill="#222">3</text>
+<line x1="70" y1="175.6" x2="416" y2="175.6" stroke="#dfe7dd" stroke-width="1"/>
+<text x="60" y="180.6" font-size="14" text-anchor="end" fill="#222">6</text>
+<line x1="70" y1="124.4" x2="416" y2="124.4" stroke="#dfe7dd" stroke-width="1"/>
+<text x="60" y="129.4" font-size="14" text-anchor="end" fill="#222">9</text>
+<line x1="70" y1="73.2" x2="416" y2="73.2" stroke="#dfe7dd" stroke-width="1"/>
+<text x="60" y="78.2" font-size="14" text-anchor="end" fill="#222">12</text>
+<line x1="70" y1="22.0" x2="416" y2="22.0" stroke="#dfe7dd" stroke-width="1"/>
+<text x="60" y="27.0" font-size="14" text-anchor="end" fill="#222">15</text>
+<line x1="70" y1="278" x2="424" y2="278" stroke="#111" stroke-width="2"/>
+<line x1="70" y1="278" x2="70" y2="14" stroke="#111" stroke-width="2"/>
+<text x="243.0" y="328" font-size="15" font-weight="600" text-anchor="middle" fill="#14530c">x</text>
+<text transform="translate(18 150.0) rotate(-90)" font-size="15" font-weight="600" text-anchor="middle" fill="#14530c">y</text>
+<line x1="70.0" y1="278.0" x2="416.0" y2="22.0" stroke="#14530c" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>
+<circle cx="139.2" cy="226.8" r="6" fill="#14530c" stroke="#fff" stroke-width="2"/>
+<circle cx="208.4" cy="175.6" r="6" fill="#14530c" stroke="#fff" stroke-width="2"/>
+<circle cx="277.6" cy="124.4" r="6" fill="#14530c" stroke="#fff" stroke-width="2"/>
+<circle cx="346.8" cy="73.2" r="6" fill="#14530c" stroke="#fff" stroke-width="2"/>
+</svg>

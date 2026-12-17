@@ -566,7 +566,8 @@
       case 'expr':
       case 'factor':
       case 'word':
-      case 'ineq': return textWidget(spec, compact);
+      case 'ineq':
+      case 'ratio': return textWidget(spec, compact);
       case 'mc': return choiceWidget(spec, false);
       case 'multi': return choiceWidget(spec, true);
       case 'matrix': return matrixWidget(spec);
@@ -592,7 +593,7 @@
     var numeric = spec.type !== 'expr';
     var input = el('input', {
       type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
-      placeholder: spec.type === 'expr' ? 'Type an expression' : spec.type === 'ineq' ? 'Example: x > 4' : (spec.type === 'factor' ? 'Example: 2 x 3 x 5' : (spec.type === 'word' ? 'Type a word or phrase' : 'Type your answer')),
+      placeholder: spec.type === 'expr' ? 'Type an expression' : spec.type === 'ineq' ? 'Example: x > 4' : spec.type === 'ratio' ? 'Example: 3:4' : (spec.type === 'factor' ? 'Example: 2 x 3 x 5' : (spec.type === 'word' ? 'Type a word or phrase' : 'Type your answer')),
       'aria-label': 'Your answer'
     });
     var field = el('div', { class: 'field' },
@@ -616,7 +617,8 @@
     var keyDefs = spec.type === 'expr'
       ? [['^', 'exponent'], ['(', ''], [')', ''], ['×', ''], ['÷', ''], ['/', 'fraction']]
       : spec.type === 'factor' ? [['×', ''], ['^', 'exponent']]
-      : spec.type === 'ineq' ? [['<', ''], ['>', ''], ['≤', ''], ['≥', ''], ['/', 'fraction']] : [];
+      : spec.type === 'ineq' ? [['<', ''], ['>', ''], ['≤', ''], ['≥', ''], ['/', 'fraction']]
+      : spec.type === 'ratio' ? [[':', 'colon']] : [];
     var keyButtons = keyDefs.map(function (def) {
       return el('button', { type: 'button', class: 'key', 'aria-label': 'Insert ' + (def[1] || def[0]), onclick: function () { insert(def[0]); } },
         def[0], def[1] ? el('small', { text: def[1] }) : null);
@@ -628,7 +630,7 @@
       var raw = input.value;
       previewNode.innerHTML = '';
       // Only show the preview when it adds something (exponents, fractions, variables...).
-      if (spec.type === 'word' || !raw.trim() || /^[\s$]*[\d.,]+[\s]*$/.test(raw)) return;
+      if (spec.type === 'word' || spec.type === 'ratio' || !raw.trim() || /^[\s$]*[\d.,]+[\s]*$/.test(raw)) return;
       var tex = spec.type === 'ineq' ? inequalityPreview(raw) : MathCheck.preview(raw, { numeric: numeric });
       if (!tex) return;
       previewNode.appendChild(el('span', { text: 'Reads as' }));
@@ -642,6 +644,7 @@
       else if (spec.type === 'factor') outcome = MathCheck.checkFactorization(input.value, spec.target);
       else if (spec.type === 'word') outcome = MathCheck.checkWords(input.value, spec.accept);
       else if (spec.type === 'ineq') outcome = MathCheck.checkInequality(input.value, spec.answer);
+      else if (spec.type === 'ratio') outcome = MathCheck.checkRatio(input.value, spec.answer);
       else outcome = MathCheck.checkNumber(input.value, spec.answer);
       field.classList.remove('is-right', 'is-wrong', 'is-almost');
       if (outcome.correct) field.classList.add('is-right');

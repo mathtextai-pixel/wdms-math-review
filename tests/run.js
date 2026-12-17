@@ -78,6 +78,12 @@ ok(!ineq('x >= 5', 'x >= 4').correct && ineq('x >= -4', 'x >= 4').signOnly, 'wro
 ok(ineq('x = 4', 'x >= 4').unreadable && ineq('2x > 8', 'x > 4').message.indexOf('alone') >= 0, 'not an inequality / not solved');
 ok(ineq('y > 4', 'x > 4').wrongVariable && ineq('', 'x > 4').empty, 'variable and blank');
 
+const ratio = (input, answer) => MC.checkRatio(input, answer);
+ok(ratio('4:13', '4:13').correct && ratio('4 to 13', '4:13').correct && ratio('4/13', '4:13').correct && ratio(' 4 : 13 ', '4:13').correct, 'ratio forms');
+ok(ratio('8:26', '4:13').correct && ratio('1/2 : 2', '1:4').correct, 'equivalent ratio');
+ok(ratio('13:4', '4:13').reversed && !ratio('4:9', '4:13').correct, 'reversed and wrong ratios');
+ok(ratio('4', '4:13').unreadable && ratio('', '4:13').empty, 'not a ratio');
+
 const fac = (input) => MC.checkFactorization(input, 84); // kept for future reviews
 ok(fac('2 x 2 x 3 x 7').correct, 'factorization with x');
 ok(fac('7*3*2*2').correct, 'factorization any order');
@@ -117,6 +123,9 @@ function checkAnswerSpec(spec, where) {
       break;
     case 'expr':
       ok(MC.checkExpression(spec.answer, spec.answer, spec.rules).correct, where + ': expression key passes its own rules');
+      break;
+    case 'ratio':
+      ok(MC.checkRatio(spec.answer, spec.answer).correct, where + ': ratio key');
       break;
     case 'ineq':
       ok(MC.checkInequality(spec.answer, spec.answer).correct, where + ': inequality key');

@@ -79,6 +79,7 @@ Reviews without `learning: true` work exactly as before.
 | `number` | Types a number (decimal, fraction or mixed number); a solution typed as `x = 8` is read as 8 | `answer`, optional `prefix` (such as `$` or `x =`) and `unit` |
 | `expr` | Types an algebraic expression; any equivalent form is accepted | `answer`, optional `rules: { maxTerms, noParens, gcf }` when a specific form is required |
 | `ineq` | Types a solved inequality such as `x >= 4` or `x ≥ 4` (the variable may be on either side; `≤ ≥ <= >=` all work) | `answer` (for example `'x > -1/2'`) |
+| `ratio` | Types a ratio such as `4:13`, `4 to 13` or `4/13`; any equivalent ratio counts, and a reversed ratio gets a hint | `answer` (for example `'4:13'`) |
 | `factor` | Types a prime factorization | `target`, `answer` |
 | `word` | Types a vocabulary word or phrase | `accept` (list of accepted answers; case and punctuation are ignored) |
 | `mc` | Picks one choice | `options`, `correct` (index) |
