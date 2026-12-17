@@ -80,6 +80,16 @@ window.WDMS = {
       skills: ['Inverse operations', 'Writing two-step equations', 'Equivalent equations', 'Equations with decimals', 'Equations with parentheses'],
       problems: 30,
       jeopardy: true
+    },
+    {
+      id: 'g7-topic5',
+      grade: 7,
+      label: 'Topic 5',
+      title: 'Topic 5 Test Review',
+      subtitle: 'Equations and Inequalities',
+      skills: ['Two-step equations', 'Equations with parentheses', 'Writing inequalities', 'Solving inequalities', 'Reversing the symbol', 'Multi-step inequalities'],
+      problems: 36,
+      jeopardy: true
     }
   ],
 

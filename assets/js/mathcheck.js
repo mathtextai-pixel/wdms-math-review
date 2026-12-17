@@ -279,6 +279,49 @@
   }
 
   /*
+   * A solved inequality such as "x >= 4" or "x < -1/2".
+   * The variable may be on either side ("4 <= x" is read as "x >= 4").
+   * ≥ ≤ => =< are all understood. The boundary may be any number form.
+   */
+  var INEQ_FLIP = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
+  function readInequality(raw) {
+    var s = String(raw).replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/=>/g, '>=').replace(/=</g, '<=').replace(/≠/g, '!=');
+    var ops = s.match(/<=|>=|<|>/g);
+    if (!ops) return { error: /=/.test(s) ? 'Use an inequality symbol (<, >, ≤ or ≥), not =.' : 'Write an inequality, like x > 4.' };
+    if (ops.length > 1) return { error: 'Use just one inequality symbol.' };
+    var op = ops[0];
+    var at = s.indexOf(op);
+    var left = s.slice(0, at).trim(), right = s.slice(at + op.length).trim();
+    if (!left || !right) return { error: 'Write something on both sides of the symbol.' };
+    var isVar = function (t) { return /^[A-Za-z]$/.test(t); };
+    var v, numText;
+    if (isVar(left) && !isVar(right)) { v = left; numText = right; }
+    else if (isVar(right) && !isVar(left)) { v = right; numText = left; op = INEQ_FLIP[op]; }
+    else if (/[A-Za-z]/.test(left + right)) return { error: 'Get the variable alone on one side.', unsolved: true };
+    else return { error: 'Your inequality needs the variable.' };
+    if (/[A-Za-z]/.test(numText)) return { error: 'Get the variable alone on one side.', unsolved: true };
+    var value;
+    try { value = evaluate(parse(numText, { numeric: true }), {}); }
+    catch (e) { return { error: 'I couldn\'t read the number in your inequality.' }; }
+    return { v: v.toLowerCase(), op: op, value: value };
+  }
+  function checkInequality(raw, expected) {
+    if (isBlank(raw)) return result(false, 'Type an answer first.', { empty: true });
+    var want = readInequality(expected);
+    var got = readInequality(raw);
+    if (got.error) return result(false, got.error, { unreadable: !got.unsolved });
+    if (got.v !== want.v) return result(false, 'Check your variable. Use ' + want.v + '.', { wrongVariable: true });
+    var sameValue = close(got.value, want.value);
+    if (sameValue && got.op === want.op) return result(true, '');
+    if (sameValue && got.op.charAt(0) === want.op.charAt(0)) {
+      return result(false, 'Almost. Is the boundary number itself a solution? Check whether you need < or ≤ (> or ≥).');
+    }
+    if (sameValue) return result(false, 'Right number, but the symbol points the wrong way. Did you multiply or divide by a negative number? Then reverse the symbol.', { directionOnly: true });
+    if (want.value !== 0 && close(got.value, -want.value)) return result(false, 'Check the sign of the number.', { signOnly: true });
+    return result(false, '');
+  }
+
+  /*
    * An algebraic expression.
    *   rules.maxTerms  — the answer must be simplified to at most this many terms
    *   rules.noParens  — the answer must not contain parentheses
@@ -399,6 +442,7 @@
     preview: preview,
     checkNumber: checkNumber,
     checkExpression: checkExpression,
+    checkInequality: checkInequality,
     checkFactorization: checkFactorization,
     checkWords: checkWords,
     isPrime: isPrime

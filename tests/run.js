@@ -68,6 +68,16 @@ ok(expr('65x-25', '65x - 25', { maxTerms: 2, noParens: true }).correct, 'subtrac
 ok(expr('-25 + 65x', '65x - 25', { maxTerms: 2, noParens: true }).correct, 'leading negative');
 ok(!expr('25 - 65x', '65x - 25').correct, 'reversed subtraction');
 
+const ineq = (input, answer) => MC.checkInequality(input, answer);
+ok(ineq('x >= 4', 'x >= 4').correct && ineq('x≥4', 'x >= 4').correct && ineq('x => 4', 'x >= 4').correct, 'inequality forms');
+ok(ineq('4 <= x', 'x >= 4').correct && ineq('-1/2 < x', 'x > -1/2').correct, 'variable on the right');
+ok(ineq('x > -0.5', 'x > -1/2').correct && ineq('x ≤ 3 1/2', 'x <= 7/2').correct && ineq('X < 12/3', 'x < 4').correct, 'any number form');
+ok(ineq('x < 4', 'x > 4').directionOnly, 'wrong direction');
+ok(!ineq('x > 4', 'x >= 4').correct && /≤/.test(ineq('x > 4', 'x >= 4').message), 'strict vs inclusive');
+ok(!ineq('x >= 5', 'x >= 4').correct && ineq('x >= -4', 'x >= 4').signOnly, 'wrong number');
+ok(ineq('x = 4', 'x >= 4').unreadable && ineq('2x > 8', 'x > 4').message.indexOf('alone') >= 0, 'not an inequality / not solved');
+ok(ineq('y > 4', 'x > 4').wrongVariable && ineq('', 'x > 4').empty, 'variable and blank');
+
 const fac = (input) => MC.checkFactorization(input, 84); // kept for future reviews
 ok(fac('2 x 2 x 3 x 7').correct, 'factorization with x');
 ok(fac('7*3*2*2').correct, 'factorization any order');
@@ -107,6 +117,9 @@ function checkAnswerSpec(spec, where) {
       break;
     case 'expr':
       ok(MC.checkExpression(spec.answer, spec.answer, spec.rules).correct, where + ': expression key passes its own rules');
+      break;
+    case 'ineq':
+      ok(MC.checkInequality(spec.answer, spec.answer).correct, where + ': inequality key');
       break;
     case 'factor':
       ok(MC.checkFactorization(spec.answer, spec.target).correct, where + ': factorization key');
