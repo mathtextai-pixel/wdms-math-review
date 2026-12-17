@@ -3,6 +3,11 @@
   'use strict';
   var el = UI.el;
   var GRADES = [6, 7];
+  /* Printable paper study guides, one Google Drive folder per grade. */
+  var GUIDE_FOLDERS = {
+    6: 'https://drive.google.com/drive/folders/1iNLUR5MEMQbLSMIO_pHtovG8dn4pan6G?usp=sharing',
+    7: 'https://drive.google.com/drive/folders/1_td4aHYpIicvpbBkEcEjv7KL1g1Icga9?usp=sharing'
+  };
   var tabsNode = document.getElementById('grade-tabs');
   var listNode = document.getElementById('reviews');
 
@@ -29,6 +34,19 @@
     );
   }
 
+  function guideBanner(grade) {
+    var url = GUIDE_FOLDERS[grade];
+    if (!url) return null;
+    return el('aside', { class: 'guide-banner' },
+      el('span', { class: 'guide-icon', 'aria-hidden': 'true' }, UI.icon('printer')),
+      el('div', { class: 'guide-text' },
+        el('h2', { text: 'Printable study guides' }),
+        el('p', { text: 'Want to practice on paper? Every Grade ' + grade + ' review has a study guide you can print or open on your Chromebook.' })
+      ),
+      el('a', { class: 'btn btn-dark guide-btn', href: url, target: '_blank', rel: 'noopener' }, 'Grade ' + grade + ' study guides', UI.icon('arrowRight'))
+    );
+  }
+
   function show(grade) {
     Array.prototype.forEach.call(tabsNode.children, function (tab) {
       var on = Number(tab.getAttribute('data-grade')) === grade;
@@ -37,6 +55,8 @@
     });
     var reviews = WDMS.catalog.filter(function (r) { return r.grade === grade; });
     listNode.innerHTML = '';
+    var banner = guideBanner(grade);
+    if (banner) listNode.appendChild(banner);
     if (!reviews.length) {
       listNode.appendChild(el('div', { class: 'empty' },
         el('div', { class: 'empty-mark', 'aria-hidden': 'true' }, '✎'),

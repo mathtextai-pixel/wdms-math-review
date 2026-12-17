@@ -208,6 +208,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .grade-tab:hover { color: var(--green-900); }
 .grade-tab[aria-selected='true'] { background: #fff; color: var(--green-900); box-shadow: var(--shadow-sm); }
 
+.guide-banner {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 22px; padding: 18px 22px;
+  background: var(--green-50); border: 1px solid var(--green-200); border-radius: 16px;
+}
+.guide-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--green-800); color: #fff; }
+.guide-icon .icon, .guide-icon svg { width: 26px; height: 26px; }
+.guide-text { flex: 1; min-width: 0; }
+.guide-text h2 { font-size: 1.15rem; font-weight: 650; color: var(--green-950); }
+.guide-text p { color: var(--ink-soft); margin-top: 2px; }
+.guide-btn { flex: none; }
+@media (max-width: 640px) {
+  .guide-banner { flex-wrap: wrap; }
+  .guide-btn { width: 100%; justify-content: center; }
+}
+
 .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
 
 .review-card {
