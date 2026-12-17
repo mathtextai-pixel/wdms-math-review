@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 170" width="460" height="170" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="170" fill="#fff"/>
+<line x1="26" y1="108" x2="434" y2="108" stroke="#111" stroke-width="2"/>
+<line x1="36.0" y1="102" x2="36.0" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="36.0" y="134" font-size="19" text-anchor="middle" fill="#222">55</text>
+<line x1="100.7" y1="102" x2="100.7" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="100.7" y="134" font-size="19" text-anchor="middle" fill="#222">60</text>
+<line x1="165.3" y1="102" x2="165.3" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="165.3" y="134" font-size="19" text-anchor="middle" fill="#222">65</text>
+<line x1="230.0" y1="102" x2="230.0" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="230.0" y="134" font-size="19" text-anchor="middle" fill="#222">70</text>
+<line x1="294.7" y1="102" x2="294.7" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="294.7" y="134" font-size="19" text-anchor="middle" fill="#222">75</text>
+<line x1="359.3" y1="102" x2="359.3" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="359.3" y="134" font-size="19" text-anchor="middle" fill="#222">80</text>
+<line x1="424.0" y1="102" x2="424.0" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="424.0" y="134" font-size="19" text-anchor="middle" fill="#222">85</text>
+<line x1="74.8" y1="52" x2="152.4" y2="52" stroke="#111" stroke-width="2"/>
+<line x1="294.7" y1="52" x2="385.2" y2="52" stroke="#111" stroke-width="2"/>
+<line x1="74.8" y1="38" x2="74.8" y2="66" stroke="#111" stroke-width="2"/>
+<line x1="385.2" y1="38" x2="385.2" y2="66" stroke="#111" stroke-width="2"/>
+<rect x="152.4" y="28" width="142.3" height="48" fill="#cfe3cb" stroke="#14530c" stroke-width="2.5"/>
+<line x1="230.0" y1="28" x2="230.0" y2="76" stroke="#14530c" stroke-width="3"/>
+<text x="230.0" y="164" font-size="19" font-weight="600" text-anchor="middle" fill="#14530c">Daily High Temperature (°F)</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" width="460" height="330" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="330" fill="#fff"/>
+<text x="230.0" y="26" font-size="17" font-weight="700" text-anchor="middle" fill="#14530c">Pets Owned (80 students)</text>
+<path d="M165 175 L165.0 55.0 A120 120 0 0 1 202.1 289.1 Z" fill="#14530c" stroke="#fff" stroke-width="2.5"/>
+<text x="238.5" y="169.4" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">45%</text>
+<path d="M165 175 L202.1 289.1 A120 120 0 0 1 50.9 137.9 Z" fill="#5f9a55" stroke="#fff" stroke-width="2.5"/>
+<text x="112.4" y="233.6" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">35%</text>
+<path d="M165 175 L50.9 137.9 A120 120 0 0 1 127.9 60.9 Z" fill="#a9cfa2" stroke="#fff" stroke-width="2.5"/>
+<text x="112.4" y="128.4" font-size="17" font-weight="700" text-anchor="middle" fill="#111">15%</text>
+<path d="M165 175 L127.9 60.9 A120 120 0 0 1 165.0 55.0 Z" fill="#e3efe0" stroke="#fff" stroke-width="2.5"/>
+<text x="150.0" y="86.2" font-size="15" font-weight="700" text-anchor="middle" fill="#111">5%</text>
+<rect x="312" y="75" width="20" height="20" fill="#14530c" stroke="#333" stroke-width="1"/>
+<text x="342" y="90" font-size="16" fill="#111">Dogs</text>
+<rect x="312" y="115" width="20" height="20" fill="#5f9a55" stroke="#333" stroke-width="1"/>
+<text x="342" y="130" font-size="16" fill="#111">Cats</text>
+<rect x="312" y="155" width="20" height="20" fill="#a9cfa2" stroke="#333" stroke-width="1"/>
+<text x="342" y="170" font-size="16" fill="#111">Fish</text>
+<rect x="312" y="195" width="20" height="20" fill="#e3efe0" stroke="#333" stroke-width="1"/>
+<text x="342" y="210" font-size="16" fill="#111">Birds</text>
+</svg>

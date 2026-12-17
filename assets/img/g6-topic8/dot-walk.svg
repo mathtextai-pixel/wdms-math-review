@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 228" width="460" height="228" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="228" fill="#fff"/>
+<line x1="26" y1="164" x2="434" y2="164" stroke="#111" stroke-width="2"/>
+<line x1="36.0" y1="158" x2="36.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="36.0" y="190" font-size="19" text-anchor="middle" fill="#222">4</text>
+<line x1="84.5" y1="158" x2="84.5" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="84.5" y="190" font-size="19" text-anchor="middle" fill="#222">6</text>
+<line x1="133.0" y1="158" x2="133.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="133.0" y="190" font-size="19" text-anchor="middle" fill="#222">8</text>
+<line x1="181.5" y1="158" x2="181.5" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="181.5" y="190" font-size="19" text-anchor="middle" fill="#222">10</text>
+<line x1="230.0" y1="158" x2="230.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="230.0" y="190" font-size="19" text-anchor="middle" fill="#222">12</text>
+<line x1="278.5" y1="158" x2="278.5" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="278.5" y="190" font-size="19" text-anchor="middle" fill="#222">14</text>
+<line x1="327.0" y1="158" x2="327.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="327.0" y="190" font-size="19" text-anchor="middle" fill="#222">16</text>
+<line x1="375.5" y1="158" x2="375.5" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="375.5" y="190" font-size="19" text-anchor="middle" fill="#222">18</text>
+<line x1="424.0" y1="158" x2="424.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="424.0" y="190" font-size="19" text-anchor="middle" fill="#222">20</text>
+<circle cx="84.5" cy="146" r="9.0" fill="#14530c"/>
+<circle cx="84.5" cy="122" r="9.0" fill="#14530c"/>
+<circle cx="84.5" cy="98" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="146" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="122" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="98" r="9.0" fill="#14530c"/>
+<circle cx="181.5" cy="146" r="9.0" fill="#14530c"/>
+<circle cx="181.5" cy="122" r="9.0" fill="#14530c"/>
+<circle cx="181.5" cy="98" r="9.0" fill="#14530c"/>
+<circle cx="181.5" cy="74" r="9.0" fill="#14530c"/>
+<circle cx="181.5" cy="50" r="9.0" fill="#14530c"/>
+<circle cx="230.0" cy="146" r="9.0" fill="#14530c"/>
+<circle cx="230.0" cy="122" r="9.0" fill="#14530c"/>
+<circle cx="278.5" cy="146" r="9.0" fill="#14530c"/>
+<circle cx="424.0" cy="146" r="9.0" fill="#14530c"/>
+<text x="230.0" y="220" font-size="19" font-weight="600" text-anchor="middle" fill="#14530c">Minutes to Walk to School</text>
+</svg>

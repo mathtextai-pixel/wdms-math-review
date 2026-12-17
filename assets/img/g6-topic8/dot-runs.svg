@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 176" width="460" height="176" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="176" fill="#fff"/>
+<line x1="26" y1="112" x2="434" y2="112" stroke="#111" stroke-width="2"/>
+<line x1="36.0" y1="106" x2="36.0" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="36.0" y="138" font-size="19" text-anchor="middle" fill="#222">0</text>
+<line x1="68.3" y1="106" x2="68.3" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="68.3" y="138" font-size="19" text-anchor="middle" fill="#222">1</text>
+<line x1="100.7" y1="106" x2="100.7" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="100.7" y="138" font-size="19" text-anchor="middle" fill="#222">2</text>
+<line x1="133.0" y1="106" x2="133.0" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="133.0" y="138" font-size="19" text-anchor="middle" fill="#222">3</text>
+<line x1="165.3" y1="106" x2="165.3" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="165.3" y="138" font-size="19" text-anchor="middle" fill="#222">4</text>
+<line x1="197.7" y1="106" x2="197.7" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="197.7" y="138" font-size="19" text-anchor="middle" fill="#222">5</text>
+<line x1="230.0" y1="106" x2="230.0" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="230.0" y="138" font-size="19" text-anchor="middle" fill="#222">6</text>
+<line x1="262.3" y1="106" x2="262.3" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="262.3" y="138" font-size="19" text-anchor="middle" fill="#222">7</text>
+<line x1="294.7" y1="106" x2="294.7" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="294.7" y="138" font-size="19" text-anchor="middle" fill="#222">8</text>
+<line x1="327.0" y1="106" x2="327.0" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="327.0" y="138" font-size="19" text-anchor="middle" fill="#222">9</text>
+<line x1="359.3" y1="106" x2="359.3" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="359.3" y="138" font-size="19" text-anchor="middle" fill="#222">10</text>
+<line x1="391.7" y1="106" x2="391.7" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="391.7" y="138" font-size="19" text-anchor="middle" fill="#222">11</text>
+<line x1="424.0" y1="106" x2="424.0" y2="118" stroke="#111" stroke-width="1.6"/>
+<text x="424.0" y="138" font-size="19" text-anchor="middle" fill="#222">12</text>
+<circle cx="100.7" cy="94" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="94" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="70" r="9.0" fill="#14530c"/>
+<circle cx="165.3" cy="94" r="9.0" fill="#14530c"/>
+<circle cx="165.3" cy="70" r="9.0" fill="#14530c"/>
+<circle cx="165.3" cy="46" r="9.0" fill="#14530c"/>
+<circle cx="197.7" cy="94" r="9.0" fill="#14530c"/>
+<circle cx="197.7" cy="70" r="9.0" fill="#14530c"/>
+<circle cx="230.0" cy="94" r="9.0" fill="#14530c"/>
+<circle cx="424.0" cy="94" r="9.0" fill="#14530c"/>
+<text x="230.0" y="168" font-size="19" font-weight="600" text-anchor="middle" fill="#14530c">Runs Scored per Game</text>
+</svg>

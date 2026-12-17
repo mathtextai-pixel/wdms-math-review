@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 228" width="460" height="228" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="228" fill="#fff"/>
+<line x1="26" y1="164" x2="434" y2="164" stroke="#111" stroke-width="2"/>
+<line x1="36.0" y1="158" x2="36.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="36.0" y="190" font-size="19" text-anchor="middle" fill="#222">0</text>
+<line x1="133.0" y1="158" x2="133.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="133.0" y="190" font-size="19" text-anchor="middle" fill="#222">1</text>
+<line x1="230.0" y1="158" x2="230.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="230.0" y="190" font-size="19" text-anchor="middle" fill="#222">2</text>
+<line x1="327.0" y1="158" x2="327.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="327.0" y="190" font-size="19" text-anchor="middle" fill="#222">3</text>
+<line x1="424.0" y1="158" x2="424.0" y2="170" stroke="#111" stroke-width="1.6"/>
+<text x="424.0" y="190" font-size="19" text-anchor="middle" fill="#222">4</text>
+<circle cx="36.0" cy="146" r="9.0" fill="#14530c"/>
+<circle cx="36.0" cy="122" r="9.0" fill="#14530c"/>
+<circle cx="36.0" cy="98" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="146" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="122" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="98" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="74" r="9.0" fill="#14530c"/>
+<circle cx="133.0" cy="50" r="9.0" fill="#14530c"/>
+<circle cx="230.0" cy="146" r="9.0" fill="#14530c"/>
+<circle cx="230.0" cy="122" r="9.0" fill="#14530c"/>
+<circle cx="230.0" cy="98" r="9.0" fill="#14530c"/>
+<circle cx="230.0" cy="74" r="9.0" fill="#14530c"/>
+<circle cx="327.0" cy="146" r="9.0" fill="#14530c"/>
+<circle cx="327.0" cy="122" r="9.0" fill="#14530c"/>
+<circle cx="424.0" cy="146" r="9.0" fill="#14530c"/>
+<text x="230.0" y="220" font-size="19" font-weight="600" text-anchor="middle" fill="#14530c">Number of Pets</text>
+</svg>

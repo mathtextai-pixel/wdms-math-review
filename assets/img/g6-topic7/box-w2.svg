@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247 260" width="247" height="260" font-family="Inter, Arial, sans-serif">
+<rect width="247" height="260" fill="#fff"/>
+<polygon points="56.2,41.8 188.5,41.8 225.5,14.0 93.2,14.0" fill="#cfe3cb" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="188.5,218.2 225.5,190.4 225.5,14.0 188.5,41.8" fill="#d7e8d3" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="56.2,218.2 188.5,218.2 188.5,41.8 56.2,41.8" fill="#e3efe0" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="93.2" y1="190.4" x2="56.2" y2="218.2" stroke="#111" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="93.2" y1="190.4" x2="225.5" y2="190.4" stroke="#111" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="93.2" y1="190.4" x2="93.2" y2="14.0" stroke="#111" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="122.3" y="242.0" font-size="16" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4.5 m</text>
+<text x="40.9" y="135.6" font-size="16" text-anchor="end" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">6 m</text>
+<text x="223.7" y="211.4" font-size="16" text-anchor="start" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">w</text>
+</svg>

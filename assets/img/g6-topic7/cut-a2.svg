@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 260" width="272" height="260" font-family="Inter, Arial, sans-serif">
+<rect width="272" height="260" fill="#fff"/>
+<polygon points="181.9,98.6 239.6,98.6 239.6,40.9 181.9,40.9" fill="#fff" stroke="#777" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="62.0,218.4 239.6,218.4 239.6,98.6 181.9,98.6 181.9,40.9 62.0,40.9" fill="#cfe3cb" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="150.8" y="242.0" font-size="16" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8 cm</text>
+<text x="49.8" y="135.3" font-size="16" text-anchor="end" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8 cm</text>
+<text x="210.7" y="29.2" font-size="16" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="249.3" y="75.4" font-size="16" text-anchor="start" fill="#444" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x</text>
+</svg>

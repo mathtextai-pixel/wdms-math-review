@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" font-family="Inter, Arial, sans-serif">
+<rect width="200" height="200" fill="#fff"/>
+<rect x="10" y="10" width="36" height="36" fill="#7fb276" stroke="#222" stroke-width="1.2"/>
+<rect x="46" y="10" width="36" height="36" fill="#7fb276" stroke="#222" stroke-width="1.2"/>
+<rect x="82" y="10" width="36" height="36" fill="#7fb276" stroke="#222" stroke-width="1.2"/>
+<rect x="118" y="10" width="36" height="36" fill="#7fb276" stroke="#222" stroke-width="1.2"/>
+<rect x="154" y="10" width="36" height="36" fill="#7fb276" stroke="#222" stroke-width="1.2"/>
+<rect x="10" y="46" width="36" height="36" fill="#7fb276" stroke="#222" stroke-width="1.2"/>
+<rect x="46" y="46" width="36" height="36" fill="#7fb276" stroke="#222" stroke-width="1.2"/>
+<rect x="82" y="46" width="36" height="36" fill="#7fb276" stroke="#222" stroke-width="1.2"/>
+<rect x="118" y="46" width="36" height="36" fill="#7fb276" stroke="#222" stroke-width="1.2"/>
+<rect x="154" y="46" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="10" y="82" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="46" y="82" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="82" y="82" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="118" y="82" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="154" y="82" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="10" y="118" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="46" y="118" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="82" y="118" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="118" y="118" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="154" y="118" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="10" y="154" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="46" y="154" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="82" y="154" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="118" y="154" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="154" y="154" width="36" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+</svg>

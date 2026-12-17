@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" width="460" height="330" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="330" fill="#fff"/>
+<text x="230.0" y="26" font-size="17" font-weight="700" text-anchor="middle" fill="#14530c">How Omar Spent $604</text>
+<path d="M165 175 L165.0 55.0 A120 120 0 0 1 172.5 294.8 Z" fill="#14530c" stroke="#fff" stroke-width="2.5"/>
+<text x="239.4" y="178.7" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">49%</text>
+<path d="M165 175 L172.5 294.8 A120 120 0 0 1 45.0 175.0 Z" fill="#5f9a55" stroke="#fff" stroke-width="2.5"/>
+<text x="114.1" y="235.2" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">26%</text>
+<path d="M165 175 L45.0 175.0 A120 120 0 0 1 94.5 77.9 Z" fill="#a9cfa2" stroke="#fff" stroke-width="2.5"/>
+<text x="98.7" y="147.2" font-size="17" font-weight="700" text-anchor="middle" fill="#111">15%</text>
+<path d="M165 175 L94.5 77.9 A120 120 0 0 1 165.0 55.0 Z" fill="#e3efe0" stroke="#fff" stroke-width="2.5"/>
+<text x="142.0" y="110.2" font-size="17" font-weight="700" text-anchor="middle" fill="#111">10%</text>
+<rect x="312" y="75" width="20" height="20" fill="#14530c" stroke="#333" stroke-width="1"/>
+<text x="342" y="90" font-size="16" fill="#111">Rent</text>
+<rect x="312" y="115" width="20" height="20" fill="#5f9a55" stroke="#333" stroke-width="1"/>
+<text x="342" y="130" font-size="16" fill="#111">Food</text>
+<rect x="312" y="155" width="20" height="20" fill="#a9cfa2" stroke="#333" stroke-width="1"/>
+<text x="342" y="170" font-size="16" fill="#111">Travel</text>
+<rect x="312" y="195" width="20" height="20" fill="#e3efe0" stroke="#333" stroke-width="1"/>
+<text x="342" y="210" font-size="16" fill="#111">Other</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 202" width="460" height="202" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="202" fill="#fff"/>
+<line x1="26" y1="138" x2="434" y2="138" stroke="#111" stroke-width="2"/>
+<line x1="36.0" y1="132" x2="36.0" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="36.0" y="164" font-size="19" text-anchor="middle" fill="#222">0</text>
+<line x1="55.4" y1="132" x2="55.4" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="74.8" y1="132" x2="74.8" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="74.8" y="164" font-size="19" text-anchor="middle" fill="#222">2</text>
+<line x1="94.2" y1="132" x2="94.2" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="113.6" y1="132" x2="113.6" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="113.6" y="164" font-size="19" text-anchor="middle" fill="#222">4</text>
+<line x1="133.0" y1="132" x2="133.0" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="152.4" y1="132" x2="152.4" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="152.4" y="164" font-size="19" text-anchor="middle" fill="#222">6</text>
+<line x1="171.8" y1="132" x2="171.8" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="191.2" y1="132" x2="191.2" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="191.2" y="164" font-size="19" text-anchor="middle" fill="#222">8</text>
+<line x1="210.6" y1="132" x2="210.6" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="230.0" y1="132" x2="230.0" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="230.0" y="164" font-size="19" text-anchor="middle" fill="#222">10</text>
+<line x1="249.4" y1="132" x2="249.4" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="268.8" y1="132" x2="268.8" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="268.8" y="164" font-size="19" text-anchor="middle" fill="#222">12</text>
+<line x1="288.2" y1="132" x2="288.2" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="307.6" y1="132" x2="307.6" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="307.6" y="164" font-size="19" text-anchor="middle" fill="#222">14</text>
+<line x1="327.0" y1="132" x2="327.0" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="346.4" y1="132" x2="346.4" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="346.4" y="164" font-size="19" text-anchor="middle" fill="#222">16</text>
+<line x1="365.8" y1="132" x2="365.8" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="385.2" y1="132" x2="385.2" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="385.2" y="164" font-size="19" text-anchor="middle" fill="#222">18</text>
+<line x1="404.6" y1="132" x2="404.6" y2="144" stroke="#111" stroke-width="1.6"/>
+<line x1="424.0" y1="132" x2="424.0" y2="144" stroke="#111" stroke-width="1.6"/>
+<text x="424.0" y="164" font-size="19" text-anchor="middle" fill="#222">20</text>
+<circle cx="74.8" cy="120" r="7.8" fill="#14530c"/>
+<circle cx="94.2" cy="120" r="7.8" fill="#14530c"/>
+<circle cx="94.2" cy="96" r="7.8" fill="#14530c"/>
+<circle cx="113.6" cy="120" r="7.8" fill="#14530c"/>
+<circle cx="113.6" cy="96" r="7.8" fill="#14530c"/>
+<circle cx="113.6" cy="72" r="7.8" fill="#14530c"/>
+<circle cx="133.0" cy="120" r="7.8" fill="#14530c"/>
+<circle cx="133.0" cy="96" r="7.8" fill="#14530c"/>
+<circle cx="152.4" cy="120" r="7.8" fill="#14530c"/>
+<circle cx="424.0" cy="120" r="7.8" fill="#14530c"/>
+<circle cx="424.0" cy="96" r="7.8" fill="#14530c"/>
+<circle cx="424.0" cy="72" r="7.8" fill="#14530c"/>
+<circle cx="424.0" cy="48" r="7.8" fill="#14530c"/>
+<text x="230.0" y="194" font-size="19" font-weight="600" text-anchor="middle" fill="#14530c">Texts Sent Yesterday</text>
+</svg>

@@ -112,6 +112,66 @@ window.WDMS = {
       jeopardy: true
     },
     {
+      id: 'g6-topic6-mid',
+      grade: 6,
+      label: 'Topic 6 Mid-Topic',
+      title: 'Topic 6 Mid-Topic Quiz Review',
+      subtitle: 'Understand and Use Percent',
+      skills: ['What a percent means', 'Fractions as percents', 'Equivalent forms', 'Percent of a group', 'Find the whole'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g6-topic6',
+      grade: 6,
+      label: 'Topic 6',
+      title: 'Topic 6 Test Review',
+      subtitle: 'Understand and Use Percent',
+      skills: ['Percent from a model', 'Percent of a number', 'Estimate percents', 'Find the whole', 'Circle graphs', 'Sales and discounts'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g6-topic7-mid',
+      grade: 6,
+      label: 'Topic 7 Mid-Topic',
+      title: 'Topic 7 Mid-Topic Quiz Review',
+      subtitle: 'Area of Triangles, Quadrilaterals, and Polygons',
+      skills: ['Know your quadrilaterals', 'Find and compare areas', 'Find a missing side', 'Area of a kite', 'Area of a polygon'],
+      problems: 31,
+      jeopardy: true
+    },
+    {
+      id: 'g6-topic7',
+      grade: 6,
+      label: 'Topic 7',
+      title: 'Topic 7 Test Review',
+      subtitle: 'Area, Surface Area, and Volume',
+      skills: ['Area of triangles and parallelograms', 'Expressions for area', 'Trapezoids', 'Polygons on a grid with a scale', 'Volume of prisms', 'Surface area of prisms and pyramids', 'Nets of solids', 'Enough material?'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g6-topic8-mid',
+      grade: 6,
+      label: 'Topic 8 Mid-Topic',
+      title: 'Topic 8 Mid-Topic Quiz Review',
+      subtitle: 'Statistical Questions, Measures of Center, and Data Displays',
+      skills: ['Statistical questions', 'Mean, median, mode, and range', 'Histograms', 'Box plots'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g6-topic8',
+      grade: 6,
+      label: 'Topic 8',
+      title: 'Topic 8 Test Review',
+      subtitle: 'Data Displays and Statistical Measures',
+      skills: ['Statistical questions', 'Mean, median, and mode', 'MAD and IQR', 'Histograms', 'Box plots', 'Choosing measures'],
+      problems: 33,
+      jeopardy: true
+    },
+    {
       id: 'g7-topic1-mid',
       grade: 7,
       label: 'Topic 1 Mid-Topic',
@@ -129,6 +189,26 @@ window.WDMS = {
       subtitle: 'Integers and Rational Numbers',
       skills: ['Opposites and absolute value', 'Fractions as decimals', 'Add and subtract', 'Multiply and divide', 'Rates of change', 'Real-world problems'],
       problems: 36,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic2-mid',
+      grade: 7,
+      label: 'Topic 2 Mid-Topic',
+      title: 'Topic 2 Mid-Topic Quiz Review',
+      subtitle: 'Rates and Proportional Relationships',
+      skills: ['What makes a relationship proportional', 'Unit rates with fractions', 'Use a unit rate with fractions', 'Proportional tables', 'Write an equation y = kx', 'Compare unit rates'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic2',
+      grade: 7,
+      label: 'Topic 2',
+      title: 'Topic 2 Test Review',
+      subtitle: 'Analyze and Use Proportional Relationships',
+      skills: ['Constant of proportionality', 'Tables and equations', 'Read a proportional graph', 'Speed with fractions', 'Compare amounts per serving', 'Equivalent equations', 'Ratios with fractions', 'Interpret graphs'],
+      problems: 32,
       jeopardy: true
     },
     {

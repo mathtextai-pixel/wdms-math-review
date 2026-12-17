@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 170" width="460" height="170" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="170" fill="#fff"/>
+<line x1="26" y1="108" x2="434" y2="108" stroke="#111" stroke-width="2"/>
+<line x1="36.0" y1="102" x2="36.0" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="36.0" y="134" font-size="19" text-anchor="middle" fill="#222">28</text>
+<line x1="79.1" y1="102" x2="79.1" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="79.1" y="134" font-size="19" text-anchor="middle" fill="#222">32</text>
+<line x1="122.2" y1="102" x2="122.2" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="122.2" y="134" font-size="19" text-anchor="middle" fill="#222">36</text>
+<line x1="165.3" y1="102" x2="165.3" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="165.3" y="134" font-size="19" text-anchor="middle" fill="#222">40</text>
+<line x1="208.4" y1="102" x2="208.4" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="208.4" y="134" font-size="19" text-anchor="middle" fill="#222">44</text>
+<line x1="251.6" y1="102" x2="251.6" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="251.6" y="134" font-size="19" text-anchor="middle" fill="#222">48</text>
+<line x1="294.7" y1="102" x2="294.7" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="294.7" y="134" font-size="19" text-anchor="middle" fill="#222">52</text>
+<line x1="337.8" y1="102" x2="337.8" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="337.8" y="134" font-size="19" text-anchor="middle" fill="#222">56</text>
+<line x1="380.9" y1="102" x2="380.9" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="380.9" y="134" font-size="19" text-anchor="middle" fill="#222">60</text>
+<line x1="424.0" y1="102" x2="424.0" y2="114" stroke="#111" stroke-width="1.6"/>
+<text x="424.0" y="134" font-size="19" text-anchor="middle" fill="#222">64</text>
+<line x1="79.1" y1="52" x2="122.2" y2="52" stroke="#111" stroke-width="2"/>
+<line x1="294.7" y1="52" x2="380.9" y2="52" stroke="#111" stroke-width="2"/>
+<line x1="79.1" y1="38" x2="79.1" y2="66" stroke="#111" stroke-width="2"/>
+<line x1="380.9" y1="38" x2="380.9" y2="66" stroke="#111" stroke-width="2"/>
+<rect x="122.2" y="28" width="172.4" height="48" fill="#cfe3cb" stroke="#14530c" stroke-width="2.5"/>
+<line x1="208.4" y1="28" x2="208.4" y2="76" stroke="#14530c" stroke-width="3"/>
+<text x="230.0" y="164" font-size="19" font-weight="600" text-anchor="middle" fill="#14530c">Pages Read</text>
+</svg>

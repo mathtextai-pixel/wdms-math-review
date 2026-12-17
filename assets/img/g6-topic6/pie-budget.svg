@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" width="460" height="330" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="330" fill="#fff"/>
+<text x="230.0" y="26" font-size="17" font-weight="700" text-anchor="middle" fill="#14530c">How Lena Spent $396</text>
+<path d="M165 175 L165.0 55.0 A120 120 0 0 1 284.1 190.0 Z" fill="#14530c" stroke="#fff" stroke-width="2.5"/>
+<text x="220.8" y="131.8" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">27%</text>
+<path d="M165 175 L284.1 190.0 A120 120 0 0 1 88.5 267.5 Z" fill="#5f9a55" stroke="#fff" stroke-width="2.5"/>
+<text x="192.4" y="250.2" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">34%</text>
+<path d="M165 175 L88.5 267.5 A120 120 0 0 1 48.8 145.2 Z" fill="#a9cfa2" stroke="#fff" stroke-width="2.5"/>
+<text x="94.2" y="204.0" font-size="17" font-weight="700" text-anchor="middle" fill="#111">18%</text>
+<path d="M165 175 L48.8 145.2 A120 120 0 0 1 165.0 55.0 Z" fill="#e3efe0" stroke="#fff" stroke-width="2.5"/>
+<text x="119.4" y="122.2" font-size="17" font-weight="700" text-anchor="middle" fill="#111">21%</text>
+<rect x="312" y="75" width="20" height="20" fill="#14530c" stroke="#333" stroke-width="1"/>
+<text x="342" y="90" font-size="16" fill="#111">Food</text>
+<rect x="312" y="115" width="20" height="20" fill="#5f9a55" stroke="#333" stroke-width="1"/>
+<text x="342" y="130" font-size="16" fill="#111">Fun</text>
+<rect x="312" y="155" width="20" height="20" fill="#a9cfa2" stroke="#333" stroke-width="1"/>
+<text x="342" y="170" font-size="16" fill="#111">Clothes</text>
+<rect x="312" y="195" width="20" height="20" fill="#e3efe0" stroke="#333" stroke-width="1"/>
+<text x="342" y="210" font-size="16" fill="#111">Savings</text>
+</svg>
