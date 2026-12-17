@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 183" width="344" height="183" font-family="Inter, Arial, sans-serif">
+<rect width="344" height="183" fill="#fff"/>
+<g transform="translate(172.0 138.5)">
+<line x1="0" y1="0" x2="150.0" y2="0.0" stroke="#111" stroke-width="2.4"/>
+<polygon points="158.0,0.0 144.0,6.0 144.0,-6.0" fill="#111"/>
+<line x1="0" y1="0" x2="-150.0" y2="-0.0" stroke="#111" stroke-width="2.4"/>
+<polygon points="-158.0,-0.0 -144.0,-6.0 -144.0,6.0" fill="#111"/>
+<line x1="0" y1="0" x2="-92.3" y2="-118.2" stroke="#111" stroke-width="2.4"/>
+<polygon points="-97.3,-124.5 -83.9,-117.2 -93.4,-109.8" fill="#111"/>
+<path d="M34.0 0.0 A34 34 0 0 0 -20.9 -26.8" fill="none" stroke="#14530c" stroke-width="2"/>
+<text x="28.1" y="-51.5" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">128°</text>
+<path d="M-29.6 -37.8 A48 48 0 0 0 -48.0 -0.0" fill="none" stroke="#14530c" stroke-width="2"/>
+<text x="-66.5" y="-26.4" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700"><tspan font-style="italic">x</tspan>°</text>
+</g>
+</svg>

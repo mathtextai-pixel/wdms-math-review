@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 247" width="390" height="247" font-family="Inter, Arial, sans-serif">
+<rect width="390" height="247" fill="#fff"/>
+<g transform="translate(75.0 202.7)">
+<polygon points="210.0,-0.0 210.0,-63.0 266.8,-102.7 266.8,-39.7" fill="#cfe0ca" stroke="none"/>
+<polygon points="210.0,-63.0 84.0,-63.0 140.8,-102.7 266.8,-102.7" fill="#cfe0ca" stroke="none"/>
+<polygon points="84.0,-63.0 84.0,-147.0 140.8,-186.7 140.8,-102.7" fill="#cfe0ca" stroke="none"/>
+<polygon points="84.0,-147.0 0.0,-147.0 56.8,-186.7 140.8,-186.7" fill="#cfe0ca" stroke="none"/>
+<polygon points="0.0,-0.0 210.0,-0.0 210.0,-63.0 84.0,-63.0 84.0,-147.0 0.0,-147.0" fill="#e3eee0" stroke="none"/>
+<line x1="56.8" y1="-39.7" x2="266.8" y2="-39.7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="0.0" y1="-0.0" x2="56.8" y2="-39.7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="56.8" y1="-186.7" x2="56.8" y2="-39.7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="266.8" y1="-39.7" x2="266.8" y2="-102.7" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="266.8" y1="-102.7" x2="140.8" y2="-102.7" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="140.8" y1="-102.7" x2="140.8" y2="-186.7" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="140.8" y1="-186.7" x2="56.8" y2="-186.7" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="210.0" y1="-0.0" x2="266.8" y2="-39.7" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="210.0" y1="-63.0" x2="266.8" y2="-102.7" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="84.0" y1="-63.0" x2="140.8" y2="-102.7" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="84.0" y1="-147.0" x2="140.8" y2="-186.7" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="0.0" y1="-147.0" x2="56.8" y2="-186.7" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="0.0" y1="-0.0" x2="210.0" y2="-0.0" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="210.0" y1="-0.0" x2="210.0" y2="-63.0" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="210.0" y1="-63.0" x2="84.0" y2="-63.0" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="84.0" y1="-63.0" x2="84.0" y2="-147.0" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="84.0" y1="-147.0" x2="0.0" y2="-147.0" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="0.0" y1="-147.0" x2="0.0" y2="-0.0" stroke="#111" stroke-width="2.3" stroke-linecap="round"/>
+<text x="105.0" y="24.0" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">10 in.</text>
+<text x="-28.0" y="-67.5" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">7 in.</text>
+<text x="42.0" y="-123.0" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">4 in.</text>
+<text x="182.0" y="-19.5" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">3 in.</text>
+<text x="268.4" y="-5.9" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">6 in.</text>
+</g>
+</svg>

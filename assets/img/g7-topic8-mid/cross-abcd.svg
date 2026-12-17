@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 256" width="325" height="256" font-family="Inter, Arial, sans-serif">
+<rect width="325" height="256" fill="#fff"/>
+<g transform="translate(162.5 129.8)">
+<line x1="0" y1="0" x2="-141.0" y2="-51.3" stroke="#111" stroke-width="2.4"/>
+<polygon points="-148.5,-54.0 -133.3,-54.9 -137.4,-43.6" fill="#111"/>
+<circle cx="-120.3" cy="-43.8" r="4" fill="#111"/>
+<text x="-114.8" y="-52.8" font-size="19" text-anchor="middle" fill="#111" font-weight="700">A</text>
+<line x1="0" y1="0" x2="106.1" y2="-106.1" stroke="#111" stroke-width="2.4"/>
+<polygon points="111.7,-111.7 106.1,-97.6 97.6,-106.1" fill="#111"/>
+<circle cx="90.5" cy="-90.5" r="4" fill="#111"/>
+<text x="79.2" y="-95.8" font-size="19" text-anchor="middle" fill="#111" font-weight="700">B</text>
+<line x1="0" y1="0" x2="141.0" y2="51.3" stroke="#111" stroke-width="2.4"/>
+<polygon points="148.5,54.0 133.3,54.9 137.4,43.6" fill="#111"/>
+<circle cx="120.3" cy="43.8" r="4" fill="#111"/>
+<text x="125.8" y="34.7" font-size="19" text-anchor="middle" fill="#111" font-weight="700">C</text>
+<line x1="0" y1="0" x2="-106.1" y2="106.1" stroke="#111" stroke-width="2.4"/>
+<polygon points="-111.7,111.7 -106.1,97.6 -97.6,106.1" fill="#111"/>
+<circle cx="-90.5" cy="90.5" r="4" fill="#111"/>
+<text x="-101.8" y="85.2" font-size="19" text-anchor="middle" fill="#111" font-weight="700">D</text>
+<path d="M31.9 11.6 A34 34 0 0 0 24.0 -24.0" fill="none" stroke="#14530c" stroke-width="2"/>
+<text x="69.8" y="-9.5" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">65°</text>
+<circle cx="0" cy="0" r="4.5" fill="#111"/>
+<text x="0.0" y="32.0" font-size="19" text-anchor="middle" fill="#111" font-weight="700">E</text>
+</g>
+</svg>

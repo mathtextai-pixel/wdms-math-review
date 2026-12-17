@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" width="480" height="216" font-family="Inter, Arial, sans-serif">
+<rect width="480" height="216" fill="#fff"/>
+<text x="80" y="52.0" font-size="15" font-weight="700" text-anchor="end" fill="#111">Food X</text>
+<line x1="157.8" y1="47.0" x2="223.6" y2="47.0" stroke="#111" stroke-width="2"/>
+<line x1="289.5" y1="47.0" x2="355.3" y2="47.0" stroke="#111" stroke-width="2"/>
+<line x1="157.8" y1="37.0" x2="157.8" y2="57.0" stroke="#111" stroke-width="2"/>
+<line x1="355.3" y1="37.0" x2="355.3" y2="57.0" stroke="#111" stroke-width="2"/>
+<rect x="223.6" y="30.0" width="65.8" height="34" fill="#cfe3cb" stroke="#14530c" stroke-width="2"/>
+<line x1="256.5" y1="30.0" x2="256.5" y2="64.0" stroke="#14530c" stroke-width="3"/>
+<text x="80" y="116.0" font-size="15" font-weight="700" text-anchor="end" fill="#111">Food Y</text>
+<line x1="124.9" y1="111.0" x2="174.3" y2="111.0" stroke="#111" stroke-width="2"/>
+<line x1="371.7" y1="111.0" x2="421.1" y2="111.0" stroke="#111" stroke-width="2"/>
+<line x1="124.9" y1="101.0" x2="124.9" y2="121.0" stroke="#111" stroke-width="2"/>
+<line x1="421.1" y1="101.0" x2="421.1" y2="121.0" stroke="#111" stroke-width="2"/>
+<rect x="174.3" y="94.0" width="197.5" height="34" fill="#cfe3cb" stroke="#14530c" stroke-width="2"/>
+<line x1="273.0" y1="94.0" x2="273.0" y2="128.0" stroke="#14530c" stroke-width="3"/>
+<line x1="82.0" y1="152" x2="464.0" y2="152" stroke="#111" stroke-width="2"/>
+<line x1="92.0" y1="146" x2="92.0" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="92.0" y="176" font-size="15" text-anchor="middle" fill="#222">6</text>
+<line x1="124.9" y1="146" x2="124.9" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="124.9" y="176" font-size="15" text-anchor="middle" fill="#222">8</text>
+<line x1="157.8" y1="146" x2="157.8" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="157.8" y="176" font-size="15" text-anchor="middle" fill="#222">10</text>
+<line x1="190.7" y1="146" x2="190.7" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="190.7" y="176" font-size="15" text-anchor="middle" fill="#222">12</text>
+<line x1="223.6" y1="146" x2="223.6" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="223.6" y="176" font-size="15" text-anchor="middle" fill="#222">14</text>
+<line x1="256.5" y1="146" x2="256.5" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="256.5" y="176" font-size="15" text-anchor="middle" fill="#222">16</text>
+<line x1="289.5" y1="146" x2="289.5" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="289.5" y="176" font-size="15" text-anchor="middle" fill="#222">18</text>
+<line x1="322.4" y1="146" x2="322.4" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="322.4" y="176" font-size="15" text-anchor="middle" fill="#222">20</text>
+<line x1="355.3" y1="146" x2="355.3" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="355.3" y="176" font-size="15" text-anchor="middle" fill="#222">22</text>
+<line x1="388.2" y1="146" x2="388.2" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="388.2" y="176" font-size="15" text-anchor="middle" fill="#222">24</text>
+<line x1="421.1" y1="146" x2="421.1" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="421.1" y="176" font-size="15" text-anchor="middle" fill="#222">26</text>
+<line x1="454.0" y1="146" x2="454.0" y2="158" stroke="#111" stroke-width="1.6"/>
+<text x="454.0" y="176" font-size="15" text-anchor="middle" fill="#222">28</text>
+<text x="240.0" y="200" font-size="15" font-weight="600" text-anchor="middle" fill="#14530c">Plant Growth (cm)</text>
+</svg>

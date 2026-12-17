@@ -212,6 +212,26 @@ window.WDMS = {
       jeopardy: true
     },
     {
+      id: 'g7-topic3-mid',
+      grade: 7,
+      label: 'Topic 3 Mid-Topic',
+      title: 'Topic 3 Mid-Topic Quiz Review',
+      subtitle: 'Percents, Proportions, and the Percent Equation',
+      skills: ['Percent words', 'Comparing after a percent increase', 'Percent of a group', 'Percents greater than 100%', 'Finding a percent', 'Finding the whole'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic3',
+      grade: 7,
+      label: 'Topic 3',
+      title: 'Topic 3 Test Review',
+      subtitle: 'Analyze and Solve Percent Problems',
+      skills: ['Percent error', 'Markup and markdown', 'Tax and tip', 'Simple interest', 'Percent change', 'Finding the whole'],
+      problems: 39,
+      jeopardy: true
+    },
+    {
       id: 'g7-topic4-mid',
       grade: 7,
       label: 'Topic 4 Mid-Topic',
@@ -249,6 +269,66 @@ window.WDMS = {
       subtitle: 'Equations and Inequalities',
       skills: ['Two-step equations', 'Equations with parentheses', 'Writing inequalities', 'Solving inequalities', 'Reversing the symbol', 'Multi-step inequalities'],
       problems: 36,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic6-mid',
+      grade: 7,
+      label: 'Topic 6 Mid-Topic',
+      title: 'Topic 6 Mid-Topic Quiz Review',
+      subtitle: 'Populations, Samples and Inferences',
+      skills: ['Population and sample', 'Random and representative samples', 'Estimating from a sample', 'Drawing inferences from data', 'Valid inferences'],
+      problems: 24,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic6',
+      grade: 7,
+      label: 'Topic 6',
+      title: 'Topic 6 Test Review',
+      subtitle: 'Sampling and Inferences About Populations',
+      skills: ['Comparing means', 'Predicting from a sample', 'Valid inferences', 'Box plots and IQR', 'Dot plots and means', 'Representative samples', 'Center and variability', 'Consistency and MAD'],
+      problems: 32,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic7-mid',
+      grade: 7,
+      label: 'Topic 7 Mid-Topic',
+      title: 'Topic 7 Mid-Topic Quiz Review',
+      subtitle: 'Probability',
+      skills: ['Theoretical probability', 'Likelihood words', 'Theoretical vs. experimental', 'Probability models', 'Sums of two number cubes'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic7',
+      grade: 7,
+      label: 'Topic 7',
+      title: 'Topic 7 Test Review',
+      subtitle: 'Probability',
+      skills: ['Simulations', 'Probability from counts', 'Sample spaces', 'Experimental vs. theoretical', 'Compound events', 'Expected frequency', 'Predictions'],
+      problems: 31,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic8-mid',
+      grade: 7,
+      label: 'Topic 8 Mid-Topic',
+      title: 'Topic 8 Mid-Topic Quiz Review',
+      subtitle: 'Angles, Scale Drawings, and Circles',
+      skills: ['Adjacent and vertical angles', 'Scale drawings', 'Complementary and supplementary angles', 'Solving for an unknown angle', 'Circumference', 'Triangles and quadrilaterals'],
+      problems: 30,
+      jeopardy: true
+    },
+    {
+      id: 'g7-topic8',
+      grade: 7,
+      label: 'Topic 8',
+      title: 'Topic 8 Test Review',
+      subtitle: 'Solve Problems Involving Geometry',
+      skills: ['Naming quadrilaterals', 'Cross sections', 'How many triangles', 'Scale drawings', 'Angle equations', 'Circumference', 'Area of a circle', 'Composite area', 'Volume', 'Surface area'],
+      problems: 33,
       jeopardy: true
     }
   ],

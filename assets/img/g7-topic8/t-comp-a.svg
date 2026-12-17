@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216" width="216" height="216" font-family="Inter, Arial, sans-serif">
+<rect width="216" height="216" fill="#fff"/>
+<g transform="translate(44.0 172.0)">
+<line x1="0" y1="0" x2="150.0" y2="0.0" stroke="#111" stroke-width="2.4"/>
+<polygon points="158.0,0.0 144.0,6.0 144.0,-6.0" fill="#111"/>
+<line x1="0" y1="0" x2="96.4" y2="-114.9" stroke="#111" stroke-width="2.4"/>
+<polygon points="101.6,-121.0 97.2,-106.5 88.0,-114.2" fill="#111"/>
+<line x1="0" y1="0" x2="0.0" y2="-150.0" stroke="#111" stroke-width="2.4"/>
+<polygon points="0.0,-158.0 6.0,-144.0 -6.0,-144.0" fill="#111"/>
+<polyline points="18.0,0.0 18.0,-18.0 0.0,-18.0" fill="none" stroke="#14530c" stroke-width="2"/>
+<path d="M52.0 0.0 A52 52 0 0 0 33.4 -39.8" fill="none" stroke="#14530c" stroke-width="2"/>
+<text x="83.4" y="-32.9" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">(2<tspan font-style="italic">x</tspan>)°</text>
+<path d="M45.0 -53.6 A70 70 0 0 0 0.0 -70.0" fill="none" stroke="#14530c" stroke-width="2"/>
+<text x="37.6" y="-97.4" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">(<tspan font-style="italic">x</tspan> + 15)°</text>
+</g>
+</svg>

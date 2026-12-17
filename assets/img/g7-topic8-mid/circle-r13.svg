@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 230" width="250" height="230" font-family="Inter, Arial, sans-serif">
+<rect width="250" height="230" fill="#fff"/>
+<circle cx="125.0" cy="115.0" r="95" fill="#e3eee0" stroke="#111" stroke-width="2.4"/>
+<circle cx="125.0" cy="115.0" r="4" fill="#111"/>
+<line x1="125.0" y1="115.0" x2="220.0" y2="115.0" stroke="#14530c" stroke-width="2.6"/>
+<text x="172.5" y="105.0" font-size="19" text-anchor="middle" fill="#14530c" font-weight="700">13 ft</text>
+</svg>

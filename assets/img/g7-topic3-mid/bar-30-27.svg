@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" font-family="Inter, Arial, sans-serif">
+<rect width="560" height="220" fill="#fff"/>
+<text x="50" y="22" font-size="15" font-weight="700" fill="#14530c">Percent</text>
+<rect x="50" y="32" width="138.0" height="44" fill="#cfe3cb" stroke="#111" stroke-width="2"/>
+<rect x="188.0" y="32" width="322.0" height="44" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="119.0" y="60" font-size="18" font-weight="700" text-anchor="middle" fill="#111">30%</text>
+<text x="349.0" y="60" font-size="16" text-anchor="middle" fill="#444">70%</text>
+<text x="510" y="22" font-size="15" text-anchor="end" fill="#111">100%</text>
+<text x="50" y="118" font-size="15" font-weight="700" fill="#14530c">Amount</text>
+<rect x="50" y="128" width="138.0" height="44" fill="#cfe3cb" stroke="#111" stroke-width="2"/>
+<rect x="188.0" y="128" width="322.0" height="44" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="119.0" y="156" font-size="18" font-weight="700" text-anchor="middle" fill="#111">27</text>
+<line x1="50" y1="186" x2="510" y2="186" stroke="#111" stroke-width="1.5"/>
+<line x1="50" y1="180" x2="50" y2="192" stroke="#111" stroke-width="1.5"/>
+<line x1="510" y1="180" x2="510" y2="192" stroke="#111" stroke-width="1.5"/>
+<text x="280.0" y="210" font-size="17" font-weight="700" text-anchor="middle" fill="#111">whole = ?</text>
+</svg>

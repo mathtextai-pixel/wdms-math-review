@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" font-family="Inter, Arial, sans-serif">
+<rect width="320" height="320" fill="#fff"/>
+<path d="M160 160 L160.00 30.00 A130 130 0 0 1 272.58 95.00 Z" fill="#cfe3cb" stroke="#111" stroke-width="2.5"/>
+<text x="202.9" y="96.2" font-size="30" font-weight="700" text-anchor="middle" fill="#111">1</text>
+<path d="M160 160 L272.58 95.00 A130 130 0 0 1 272.58 225.00 Z" fill="#ffffff" stroke="#111" stroke-width="2.5"/>
+<text x="245.8" y="170.5" font-size="30" font-weight="700" text-anchor="middle" fill="#111">3</text>
+<path d="M160 160 L272.58 225.00 A130 130 0 0 1 160.00 290.00 Z" fill="#cfe3cb" stroke="#111" stroke-width="2.5"/>
+<text x="202.9" y="244.8" font-size="30" font-weight="700" text-anchor="middle" fill="#111">1</text>
+<path d="M160 160 L160.00 290.00 A130 130 0 0 1 47.42 225.00 Z" fill="#ffffff" stroke="#111" stroke-width="2.5"/>
+<text x="117.1" y="244.8" font-size="30" font-weight="700" text-anchor="middle" fill="#111">5</text>
+<path d="M160 160 L47.42 225.00 A130 130 0 0 1 47.42 95.00 Z" fill="#cfe3cb" stroke="#111" stroke-width="2.5"/>
+<text x="74.2" y="170.5" font-size="30" font-weight="700" text-anchor="middle" fill="#111">3</text>
+<path d="M160 160 L47.42 95.00 A130 130 0 0 1 160.00 30.00 Z" fill="#ffffff" stroke="#111" stroke-width="2.5"/>
+<text x="117.1" y="96.2" font-size="30" font-weight="700" text-anchor="middle" fill="#111">1</text>
+<circle cx="160" cy="160" r="130" fill="none" stroke="#111" stroke-width="3.5"/>
+<line x1="160" y1="160" x2="199.8" y2="126.6" stroke="#14530c" stroke-width="6" stroke-linecap="round"/>
+<polygon points="209.8,118.2 205.6,133.5 194.0,119.7" fill="#14530c"/>
+<circle cx="160" cy="160" r="9" fill="#111"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 433 330" width="433" height="330" font-family="Inter, Arial, sans-serif">
+<rect width="433" height="330" fill="#fff"/>
+<g transform="translate(81.0 286.0)">
+<polygon points="0.0,0.0 280.0,0.0 280.0,-140.0 160.0,-140.0 160.0,-240.0 0.0,-240.0" fill="#e3eee0" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="140.0" y="24.0" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">14 ft</text>
+<text x="-34.0" y="-114.0" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">12 ft</text>
+<text x="80.0" y="-252.0" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">8 ft</text>
+<text x="310.0" y="-64.0" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">7 ft</text>
+<text x="220.0" y="-152.0" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">6 ft</text>
+<text x="190.0" y="-184.0" font-size="18" text-anchor="middle" fill="#14530c" font-weight="700">5 ft</text>
+</g>
+</svg>
